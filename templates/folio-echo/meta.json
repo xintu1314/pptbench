@@ -1,0 +1,53 @@
+{
+  "id": "folio-echo",
+  "order": 24,
+  "name": "黑曜工业风演示",
+  "en": "ECHO Obsidian",
+  "subtitle": "暗黑工业 · 琥珀声波模板",
+  "category": "产品发布",
+  "collection": "flagship",
+  "pages": 8,
+  "aspect": "16:9",
+  "interactive": [
+    "呼吸声波动画",
+    "自动播放",
+    "全屏放映"
+  ],
+  "swatch": [
+    "#030303",
+    "#ff7928",
+    "#49210e",
+    "#f5f4f1"
+  ],
+  "summary": "FOLIO 三大母题之一：纯黑曜石底色 + 琥珀橙光晕与律动声波条，零 3D 依赖的轻量级暗黑硬件发布会与极客演示模板。",
+  "typography": {
+    "display": "Helvetica Neue Medium / PingFang SC",
+    "body": "Helvetica Neue Light / PingFang SC",
+    "mono": "Monospace Index"
+  },
+  "collageSlides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "slideTitles": [
+    "封面 · Echo One 黑曜",
+    "目录 · 录音/机身/回看",
+    "关键指标 · 26g / 32h / 64GB",
+    "电量曲线 · 录音一整天剩余 25%",
+    "交互细节 · 按一下记住这一刻",
+    "场景对比 · 轻按标记 vs 点开原声",
+    "三步闭环 · 从采访到初稿",
+    "尾页 · 专心听放心记"
+  ],
+  "deckPath": "_shared/Folio.html",
+  "deckHash": "echo/1",
+  "folioKey": "echo",
+  "sourcePath": null,
+  "pdfPath": null,
+  "htmlSizeKB": 18786
+}

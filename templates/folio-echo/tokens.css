@@ -1,0 +1,9 @@
+:root {
+  --slide-w: 1600px;
+  --slide-h: 900px;
+  --paper: #030303;
+  --ink: #f5f4f1;
+  --accent: #ff7928;
+  --amber-glow: radial-gradient(ellipse at 50% 120%, #49210e, transparent 55%), #050505;
+  --font-heading: "Helvetica Neue", "PingFang SC", sans-serif;
+}

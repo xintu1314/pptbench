@@ -1,0 +1,10 @@
+:root {
+  --slide-w: 1600px;
+  --slide-h: 900px;
+  --paper: linear-gradient(120deg, #ffffff, #e3edff);
+  --ink: #081e56;
+  --accent: #1651ed;
+  --title-grad: linear-gradient(115deg, #082871, #0058ff 78%, #5e9afa);
+  --glass-card: linear-gradient(145deg, rgba(255,255,255,.85), rgba(252,253,255,.27));
+  --radius-card: 26px;
+}

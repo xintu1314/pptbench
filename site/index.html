@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PPTBench — AI 时代的 PPT 工作台</title>
+<meta name="description" content="选风格，交给 AI，交付可编辑 PPT。24 套中英双语 HTML PPT 设计系统、可视化工作台与原生 MCP 工具，一键导出可编辑 PowerPoint。">
+<link rel="canonical" href="https://pptbench.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PPTBench">
+<meta property="og:title" content="PPTBench — AI 时代的 PPT 工作台">
+<meta property="og:description" content="选风格，交给 AI，交付可编辑 PPT。24 套中英双语 HTML PPT 设计系统、可视化批注工作台与原生 MCP。">
+<meta property="og:url" content="https://pptbench.dev/">
+<meta property="og:image" content="https://pptbench.dev/site/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PPTBench — AI 时代的 PPT 工作台">
+<meta name="twitter:description" content="Pick a style. Generate with AI. Ship editable HTML & PowerPoint decks. 24 bilingual systems + native MCP.">
+<meta name="twitter:image" content="https://pptbench.dev/site/og-cover.png">
+<link rel="icon" type="image/svg+xml" href="/site/logo.svg">
+<link rel="stylesheet" href="/auth-modal.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --ink: #000000;
+  --muted: rgba(0, 0, 0, 0.50);
+  --border: rgba(0, 0, 0, 0.13);
+  --border-hover: rgba(0, 0, 0, 0.36);
+
+  --r-4: 4px;
+  --r-8: 8px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-24: 24px;
+
+  --sans: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+}
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+@media (max-width: 720px) { .wrap { padding: 0 20px; } }
+
+/* ================================================================
+   MOTION SYSTEM — ENTRANCE, SCROLL REVEAL & KEYFRAMES
+   ================================================================ */
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes monitorIn {
+  from { opacity: 0; transform: translateY(34px) scale(0.96) rotateX(6deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateX(var(--rx, 3deg)); }
+}
+@keyframes marqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes progressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes kenBurns {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.0); }
+}
+@keyframes cursorDance {
+  0%, 10% { transform: translate(310px, 190px); opacity: 0; }
+  16% { opacity: 1; }
+  36% { transform: translate(118px, 86px); }
+  41% { transform: translate(118px, 86px) scale(0.84); }
+  46% { transform: translate(118px, 86px) scale(1); }
+  76% { transform: translate(118px, 86px); opacity: 1; }
+  88% { transform: translate(260px, 160px); opacity: 0; }
+  100% { transform: translate(310px, 190px); opacity: 0; }
+}
+@keyframes clickPulse {
+  0%, 38% { opacity: 0; transform: scale(0.3); }
+  42% { opacity: 0.7; transform: scale(1); }
+  54% { opacity: 0; transform: scale(2.2); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes boxReveal {
+  0%, 40% { opacity: 0; transform: scale(0.96); }
+  47%, 84% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(0.98); }
+}
+@keyframes pillReveal {
+  0%, 46% { opacity: 0; transform: translateY(8px) scale(0.96); }
+  54%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+  94%, 100% { opacity: 0; transform: translateY(4px); }
+}
+@keyframes floatLayer1 {
+  0%, 100% { transform: translateZ(0px) translateY(0px); }
+  50% { transform: translateZ(16px) translateY(-6px); }
+}
+@keyframes floatLayer2 {
+  0%, 100% { transform: translateZ(40px) translateY(-4px); }
+  50% { transform: translateZ(64px) translateY(-14px); }
+}
+@keyframes floatLayer3 {
+  0%, 100% { transform: translateZ(82px) translateY(-8px); }
+  50% { transform: translateZ(114px) translateY(-20px); }
+}
+@keyframes codeLineIn {
+  0% { opacity: 0.48; transform: translateX(0); }
+  20%, 62% { opacity: 1; transform: translateX(4px); }
+  100% { opacity: 0.48; transform: translateX(0); }
+}
+
+.anim-hero-1 { animation: heroIn 0.72s var(--ease-out) both; }
+.anim-hero-2 { animation: heroIn 0.72s var(--ease-out) 0.08s both; }
+.anim-hero-3 { animation: heroIn 0.72s var(--ease-out) 0.16s both; }
+.anim-monitor { animation: monitorIn 0.95s var(--ease-out) 0.22s both; }
+
+/* Scroll-triggered reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.rv.is-in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .rv { opacity: 1; transform: none; }
+}
+
+/* ================================================================
+   1. HEADER — CRISP FIGMA BAR + 1PX HAIRLINE
+   ================================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+}
+.nav-in {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-left { display: flex; align-items: center; gap: 36px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  flex-shrink: 0;
+}
+.brand-ic { width: 24px; height: 24px; color: var(--ink); flex-shrink: 0; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14.5px;
+  color: rgba(0, 0, 0, 0.72);
+}
+.nav-links a { transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+
+.nav-acts { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lang-btn {
+  height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.72);
+}
+.lang-btn:hover { color: var(--ink); }
+
+.btn-outline {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-8);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color .18s, background .18s, transform .18s var(--ease-out);
+  white-space: nowrap;
+}
+.btn-outline:hover { border-color: var(--border-hover); background: #fafafa; transform: translateY(-1px); }
+
+.btn-solid {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-8);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity .18s, transform .18s var(--ease-out);
+  white-space: nowrap;
+}
+.btn-solid:hover { opacity: 0.86; transform: translateY(-1px); }
+.btn-solid:active, .btn-outline:active { transform: translateY(0); }
+.btn-lg { height: 46px; padding: 0 24px; font-size: 15px; }
+
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (max-width: 560px) {
+  .nav-acts .btn-outline { display: none; }
+  .nav-acts .btn-solid { height: 36px; padding: 0 14px; font-size: 13.5px; }
+}
+
+/* ================================================================
+   2. HERO — ZERO CHATBOX + TACTILE STUDIO DISPLAY COMPUTER SCREEN
+   ================================================================ */
+.hero {
+  padding: 68px 0 44px;
+  text-align: center;
+}
+@media (max-width: 720px) { .hero { padding: 48px 0 32px; } }
+
+.hero-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.hero-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fafafa 0%, #ededed 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 0 #ffffff inset, 0 3px 10px -4px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+}
+.hero-badge svg { width: 26px; height: 26px; color: var(--ink); }
+
+.hero h1 {
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+}
+.hero-sub {
+  max-width: 820px;
+  margin: 0 auto 28px;
+  font-size: clamp(26px, 3.6vw, 46px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.036em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+/* TACTILE MONOCHROME STUDIO DISPLAY / MAC COMPUTER SCREEN */
+.monitor-stage {
+  max-width: 1080px;
+  margin: 0 auto;
+  perspective: 2000px;
+}
+.monitor-rig {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 3deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+/* Outer machined anodized aluminum shell */
+.monitor-shell {
+  position: relative;
+  padding: 4px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #e7e7e5 0%, #cfcfcc 52%, #b9b9b6 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.14) inset,
+    0 34px 70px -28px rgba(0, 0, 0, 0.28),
+    0 10px 24px -12px rgba(0, 0, 0, 0.12);
+}
+
+/* Obsidian glass bezel with webcam dot + subtle ambient reflection */
+.monitor-bezel {
+  position: relative;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #1b1b1c 0%, #0d0d0e 55%, #161618 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  overflow: hidden;
+}
+.monitor-bezel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 46%);
+  z-index: 4;
+}
+.monitor-cam {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #3c4654 0%, #101216 65%, #000000 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  margin: -6px auto 11px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Crisp 16:9 presentation viewport inside the glass */
+.monitor-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.screen-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.62s var(--ease-out), transform 0.9s var(--ease-out);
+  will-change: opacity, transform;
+}
+.screen-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+.screen-slide.is-prev {
+  opacity: 0;
+  transform: scale(0.985);
+  z-index: 1;
+}
+
+/* Whisper-thin auto-play progress hairline inside bottom of screen */
+.screen-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.16);
+  z-index: 6;
+}
+.screen-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  transform-origin: left center;
+  animation: progressFill 4.2s linear infinite;
+}
+.monitor-stage.is-paused .screen-bar-fill { animation-play-state: paused; }
+
+/* Machined Studio Display aluminum chin + tapered stand + flat foot */
+.monitor-chin {
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #dcdcd9 0%, #c9c9c6 100%);
+  border-radius: 0 0 22px 22px;
+  margin-top: -2px;
+}
+.monitor-chin svg { width: 12px; height: 12px; color: rgba(0, 0, 0, 0.42); }
+
+.monitor-stand-neck {
+  width: 112px;
+  height: 62px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #a8a8a5 0%, #d9d9d6 34%, #e5e5e2 72%, #c9c9c6 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  box-shadow: 0 10px 18px -12px rgba(0, 0, 0, 0.35) inset;
+}
+.monitor-stand-foot {
+  width: 248px;
+  height: 11px;
+  margin: 0 auto;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(180deg, #efefef 0%, #c8c8c5 58%, #9b9b98 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 14px 28px -4px rgba(0, 0, 0, 0.24),
+    0 2px 5px rgba(0, 0, 0, 0.16);
+}
+@media (max-width: 720px) {
+  .monitor-shell { border-radius: 18px; padding: 3px; }
+  .monitor-bezel { padding: 10px 10px 12px; border-radius: 15px; }
+  .monitor-cam { margin: -3px auto 7px; width: 4px; height: 4px; }
+  .monitor-chin { height: 14px; border-radius: 0 0 15px 15px; }
+  .monitor-stand-neck { width: 72px; height: 34px; }
+  .monitor-stand-foot { width: 164px; height: 8px; }
+}
+
+/* Minimal template selector directly under the monitor foot */
+.deck-dock {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dock-pill {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-8);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.dock-pill:hover { color: var(--ink); background: #f6f6f6; }
+.dock-pill.is-on {
+  color: var(--ink);
+  border-color: var(--border);
+  background: #ffffff;
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.1);
+}
+.dock-sep { width: 1px; height: 14px; background: var(--border); margin: 0 4px; }
+
+/* ================================================================
+   3. SILKY INFINITE TEMPLATE FILMSTRIP MARQUEE (SMOOTH MOTION)
+   ================================================================ */
+.strip-sec {
+  padding: 44px 0 88px;
+  overflow: hidden;
+  position: relative;
+}
+.strip-mask {
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.strip-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marqueeScroll 46s linear infinite;
+  will-change: transform;
+}
+.strip-track:hover { animation-play-state: paused; }
+.strip-card {
+  width: 310px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-12);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.strip-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 22px 40px -20px rgba(0, 0, 0, 0.25);
+}
+.strip-card img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ================================================================
+   4. LIVE ANIMATED 3-TAB CAPABILITY STAGE (FIGMA MAKE SIGNATURE)
+   ================================================================ */
+.sec { padding: 92px 0; }
+@media (max-width: 720px) { .sec { padding: 64px 0; } }
+
+.live-stage {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.live-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f5f5;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 26px 64px -36px rgba(0, 0, 0, 0.18);
+}
+
+.live-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.985);
+  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.live-panel.is-on { opacity: 1; pointer-events: auto; transform: scale(1); }
+
+/* Panel 0: Live Code -> Rendered Slide Split */
+.split-demo {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  height: 100%;
+  background: #111111;
+}
+@media (max-width: 760px) { .split-demo { grid-template-columns: 1fr; } .split-code { display: none; } }
+.split-code {
+  padding: 40px 36px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.86);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.code-l { animation: codeLineIn 4.6s var(--ease-out) infinite; animation-delay: var(--cd, 0s); }
+.code-k { color: rgba(255, 255, 255, 0.56); }
+.code-w { color: #ffffff; font-weight: 500; }
+.split-preview {
+  padding: 28px;
+  background: #f3f3f1;
+  display: grid;
+  place-items: center;
+}
+.split-preview img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.28);
+  animation: kenBurns 6s var(--ease-out) infinite alternate;
+}
+
+/* Panel 1: Animated Cursor + Click Ripple + Bounding Box + C-Annotation */
+.edit-demo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.edit-demo > img { width: 100%; height: 100%; object-fit: cover; }
+.anim-box {
+  position: absolute;
+  left: 4.2%;
+  top: 25%;
+  width: 48%;
+  height: 35.5%;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  animation: boxReveal 5.2s var(--ease-out) infinite;
+}
+.anim-box-tag {
+  position: absolute;
+  left: -2px;
+  top: -27px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.anim-pill {
+  position: absolute;
+  left: 4.2%;
+  top: 64%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #121212;
+  color: #ffffff;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+  animation: pillReveal 5.2s var(--ease-out) infinite;
+}
+.anim-pill kbd {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.anim-cursor {
+  position: absolute;
+  left: 10%;
+  top: 16%;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 5;
+  animation: cursorDance 5.2s var(--ease-out) infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+}
+.anim-ripple {
+  position: absolute;
+  left: calc(10% + 114px);
+  top: calc(16% + 82px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  pointer-events: none;
+  animation: clickPulse 5.2s var(--ease-out) infinite;
+}
+
+/* Panel 2: 3D Exploded Editable PPTX Layers */
+.layers-demo {
+  height: 100%;
+  background: radial-gradient(circle at 50% 42%, #fafafa 0%, #eaeae8 100%);
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+.layers-stack {
+  position: relative;
+  width: min(620px, 78%);
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+  transform: rotateX(24deg) rotateZ(-14deg);
+}
+.layer-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.22);
+}
+.layer-1 { animation: floatLayer1 4.4s ease-in-out infinite; background: #111; }
+.layer-1 img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+.layer-2 {
+  animation: floatLayer2 4.4s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(4px);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.layer-3 {
+  animation: floatLayer3 4.4s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.86);
+  width: 44%;
+  height: 46%;
+  left: auto;
+  top: auto;
+  right: 22px;
+  bottom: 22px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.layer-lbl {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.54);
+  letter-spacing: 0.04em;
+}
+.layer-bars { display: flex; align-items: flex-end; gap: 10px; height: 54px; }
+.layer-bars i { flex: 1; background: #141414; border-radius: 3px; display: block; }
+
+/* 3-Tab Sparkle Selector */
+.live-tabs {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 44px;
+}
+.l-tab {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color .18s;
+}
+.l-tab:hover { color: rgba(0, 0, 0, 0.8); }
+.l-tab.is-on { color: var(--ink); }
+.l-tab .sp { width: 0; opacity: 0; overflow: hidden; font-size: 14px; transition: width .2s var(--ease-out), opacity .2s; }
+.l-tab.is-on .sp { width: 14px; opacity: 1; }
+.live-cap {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ================================================================
+   5. 4-COLUMN CURATED GALLERY + 3D HOVER
+   ================================================================ */
+.sec-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.sec-h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+}
+.sec-h2-lg {
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.036em;
+  margin-bottom: 44px;
+}
+.cat-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 14.5px; }
+.cat-link {
+  color: var(--muted);
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.cat-link:hover { color: var(--ink); }
+.cat-link.is-on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 550; }
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1400px;
+}
+@media (max-width: 1020px) { .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .gal-grid { grid-template-columns: 1fr; } }
+
+.t-card { display: flex; flex-direction: column; gap: 10px; }
+.t-thumb {
+  aspect-ratio: 960 / 1350;
+  border-radius: var(--r-12);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  will-change: transform;
+}
+.t-card:hover .t-thumb {
+  box-shadow: 0 26px 48px -22px rgba(0, 0, 0, 0.24);
+}
+.t-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.t-card:hover .t-thumb img { transform: scale(1.025); }
+.t-name { font-size: 15px; font-weight: 550; letter-spacing: -0.015em; }
+.t-meta { font-size: 13px; color: var(--muted); margin-top: -6px; }
+.gal-more { text-align: center; margin-top: 40px; }
+
+/* ================================================================
+   6. HAIRLINE FEATURE DIRECTORY (ANIMATED LINES + SPRING FAN)
+   ================================================================ */
+.feat-rows { border-top: 1px solid var(--border); }
+.feat-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 1.05fr) minmax(220px, 1.05fr) minmax(240px, 1.15fr) auto;
+  align-items: start;
+  gap: 32px;
+  padding: 40px 0;
+}
+.feat-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s var(--ease-out);
+}
+.feat-row.is-in::after { transform: scaleX(1); }
+@media (max-width: 960px) { .feat-row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; } }
+
+.feat-title {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mini-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--r-4);
+  background: #ebebeb;
+}
+
+/* Spring-fanning 3-card stack */
+.fan-vis {
+  position: relative;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  border-radius: var(--r-12);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+.fan-vis img {
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.65s var(--spring);
+}
+.fan-vis img:nth-child(1) { transform: translateX(0) rotate(0deg); z-index: 1; }
+.fan-vis img:nth-child(2) { transform: translateY(0); width: 52%; z-index: 3; }
+.fan-vis img:nth-child(3) { transform: translateX(0) rotate(0deg); z-index: 2; }
+.feat-row.is-in .fan-vis img:nth-child(1) { transform: translateX(-44%) rotate(-6deg); }
+.feat-row.is-in .fan-vis img:nth-child(2) { transform: translateY(-2px); }
+.feat-row.is-in .fan-vis img:nth-child(3) { transform: translateX(44%) rotate(6deg); }
+.feat-row:hover .fan-vis img:nth-child(1) { transform: translateX(-54%) rotate(-9deg); }
+.feat-row:hover .fan-vis img:nth-child(2) { transform: translateY(-6px) scale(1.03); }
+.feat-row:hover .fan-vis img:nth-child(3) { transform: translateX(54%) rotate(9deg); }
+
+.cli-mini {
+  padding: 16px;
+  border-radius: var(--r-12);
+  background: #121212;
+  color: #f4f4f4;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.cli-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cli-tab { font-size: 11px; padding: 3px 8px; border-radius: 5px; color: rgba(255, 255, 255, 0.56); transition: background .15s, color .15s; }
+.cli-tab.is-on { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.cli-code { white-space: pre-wrap; word-break: break-all; color: rgba(255, 255, 255, 0.92); }
+
+.feat-vis { border-radius: var(--r-12); overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.08); }
+.feat-vis-blank { min-height: 1px; }
+.feat-desc { font-size: 15px; color: var(--muted); line-height: 1.55; max-width: 340px; }
+.u-link {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity .15s, transform .2s var(--ease-out);
+}
+.u-link:hover { opacity: 0.65; transform: translateX(3px); }
+
+/* ================================================================
+   7. PRICING + MONOLITHIC CTA + BLACK FOOTER
+   ================================================================ */
+.price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 720px) { .price-grid { grid-template-columns: 1fr; } }
+.p-card {
+  padding: 36px 32px;
+  border-radius: var(--r-16);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: transform .25s var(--ease-out);
+}
+.p-card:hover { transform: translateY(-3px); }
+.p-card.is-dark { background: #000000; color: #ffffff; border-color: #000000; }
+.p-head { display: flex; align-items: center; justify-content: space-between; }
+.p-head b { font-size: 18px; font-weight: 550; }
+.p-off { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: var(--r-4); background: rgba(255, 255, 255, 0.16); }
+.p-num { display: flex; align-items: baseline; gap: 10px; }
+.p-num strong { font-size: 48px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+.p-num s { font-size: 18px; opacity: 0.42; }
+.p-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--muted); flex: 1; }
+.p-card.is-dark .p-list { color: rgba(255, 255, 255, 0.72); }
+.p-card .btn-outline { height: 44px; width: 100%; }
+.p-card.is-dark .btn-outline { background: #ffffff; color: #000000; border-color: #ffffff; }
+
+.mega-cta { padding: 88px 0 104px; text-align: center; }
+.mega-cta h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 500; letter-spacing: -0.036em; margin-bottom: 36px; }
+.mega-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  height: 120px;
+  border-radius: var(--r-24);
+  background: #000000;
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  transition: transform .28s var(--ease-out), opacity .2s;
+}
+.mega-btn .mega-arr { transition: transform .28s var(--ease-out); }
+.mega-btn:hover { opacity: 0.92; transform: scale(0.992); }
+.mega-btn:hover .mega-arr { transform: translateX(8px); }
+@media (max-width: 720px) { .mega-btn { height: 84px; border-radius: var(--r-16); } }
+
+footer { background: #000000; color: #ffffff; padding: 64px 0 52px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 36px; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+.foot-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; }
+.foot-logo svg { width: 26px; height: 26px; color: #ffffff; }
+.foot-col h4 { font-size: 11.5px; font-weight: 550; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); margin-bottom: 14px; }
+.foot-col a { display: block; font-size: 14px; color: rgba(255, 255, 255, 0.86); padding: 5px 0; }
+.foot-col a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: var(--r-8);
+  background: #000000;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 550;
+  z-index: 9999;
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Header -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="nav-left">
+      <a href="/" class="brand">
+        <svg class="brand-ic" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M9.0 85.5 C5.6 56.0 19.4 18.6 50.6 10.3 L50.6 34.4 C29.8 43.7 13.2 62.9 9.0 85.5 Z" fill="currentColor"/>
+          <path d="M9.4 88.6 C16.4 58.8 43.9 35.2 74.0 32.4 L77.5 56.3 C52.3 57.5 23.5 65.7 9.4 88.6 Z" fill="currentColor"/>
+          <path d="M9.4 89.7 C28.9 65.7 61.5 59.4 90.8 60.1 L91.0 89.7 L9.4 89.7 Z" fill="currentColor"/>
+        </svg>
+        <span>PPTBench</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#workflow" data-i18n="nav_wf">工作台</a>
+        <a href="#gallery" data-i18n="nav_gal">风格库</a>
+        <a href="#features" data-i18n="nav_feat">功能</a>
+        <a href="#pricing" data-i18n="nav_pr">定价</a>
+        <a href="https://github.com/xintu1314/pptbench" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+
+    <div class="nav-acts">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+      <div data-auth-mount="landing"></div>
+      <a class="btn-outline" href="/studio/#project" data-i18n="nav_proj">我的项目</a>
+      <a class="btn-solid" href="/studio/" data-i18n="nav_enter">进入工作台</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Hero + Tactile Physical Computer Screen Showcasing Best Templates -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-lockup anim-hero-1">
+      <h1>PPTBench</h1>
+    </div>
+
+    <p class="hero-sub anim-hero-2" data-i18n="hero_sub">选风格，交给 AI，交付可编辑 PPT</p>
+
+    <div class="hero-ctas anim-hero-3">
+      <a class="btn-solid btn-lg" href="/studio/" data-i18n="cta_start">进入工作台</a>
+      <a class="btn-outline btn-lg" href="/studio/#project" data-i18n="cta_proj">我的项目</a>
+    </div>
+
+    <!-- Tactile Studio Display Computer Monitor -->
+    <div class="monitor-stage" id="monitorStage">
+      <div class="monitor-rig anim-monitor" id="monitorRig">
+        <div class="monitor-shell">
+          <div class="monitor-bezel">
+            <div class="monitor-cam" aria-hidden="true"></div>
+            <div class="monitor-screen" id="monitorScreen" title="点击切换下一页">
+              <img class="screen-slide is-active" id="slideA" src="https://pptbench.dev/previews/still/slides/01.webp" alt="PPTBench 精选演示">
+              <img class="screen-slide" id="slideB" src="https://pptbench.dev/previews/canopy/slides/01.webp" alt="PPTBench 精选演示">
+              <div class="screen-bar"><div class="screen-bar-fill" id="barFill"></div></div>
+            </div>
+          </div>
+          <div class="monitor-chin" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M9.0 85.5 C5.6 56.0 19.4 18.6 50.6 10.3 L50.6 34.4 C29.8 43.7 13.2 62.9 9.0 85.5 Z" fill="currentColor"/>
+              <path d="M9.4 88.6 C16.4 58.8 43.9 35.2 74.0 32.4 L77.5 56.3 C52.3 57.5 23.5 65.7 9.4 88.6 Z" fill="currentColor"/>
+              <path d="M9.4 89.7 C28.9 65.7 61.5 59.4 90.8 60.1 L91.0 89.7 L9.4 89.7 Z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="monitor-stand-neck" aria-hidden="true"></div>
+        <div class="monitor-stand-foot" aria-hidden="true"></div>
+      </div>
+
+      <div class="deck-dock" id="deckDock"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Silky Continuous Slide Filmstrip -->
+<section class="strip-sec" aria-label="精选模板画面">
+  <div class="strip-mask">
+    <div class="strip-track" id="stripTrack"></div>
+  </div>
+</section>
+
+<!-- 4. Live Animated 3-Tab Capability Stage -->
+<section class="sec" id="workflow">
+  <div class="wrap">
+    <div class="live-stage rv">
+      <div class="live-frame">
+        <!-- Tab 0: Animated Code -> Live Slide -->
+        <div class="live-panel is-on" data-panel="0">
+          <div class="split-demo">
+            <div class="split-code">
+              <div class="code-l" style="--cd:0.0s"><span class="code-k">&lt;!--</span> PPTBench · STILL 1600×900 <span class="code-k">--&gt;</span></div>
+              <div class="code-l" style="--cd:0.25s"><span class="code-k">&lt;section</span> <span class="code-w">class="slide hero"</span><span class="code-k">&gt;</span></div>
+              <div class="code-l" style="--cd:0.5s">&nbsp;&nbsp;<span class="code-k">&lt;h1&gt;</span><span class="code-w">STILL 间室</span><span class="code-k">&lt;/h1&gt;</span></div>
+              <div class="code-l" style="--cd:0.75s">&nbsp;&nbsp;<span class="code-k">&lt;p&gt;</span>光与材料设计展 · 2027<span class="code-k">&lt;/p&gt;</span></div>
+              <div class="code-l" style="--cd:1.0s">&nbsp;&nbsp;<span class="code-k">&lt;img</span> src=<span class="code-w">"/template-assets/still/hero.webp"</span><span class="code-k">/&gt;</span></div>
+              <div class="code-l" style="--cd:1.25s"><span class="code-k">&lt;/section&gt;</span></div>
+            </div>
+            <div class="split-preview">
+              <img id="splitImg" src="https://pptbench.dev/previews/still/slides/01.webp" alt="HTML 代码直出演示">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Animated Cursor + Click Ripple + Bounding Box + C-Key Pill -->
+        <div class="live-panel" data-panel="1">
+          <div class="edit-demo">
+            <img id="editImg" src="https://pptbench.dev/previews/rise/slides/01.webp" alt="画布点改与 C 键批注">
+            <div class="anim-box"><span class="anim-box-tag">h1</span></div>
+            <div class="anim-pill"><kbd>C</kbd><span data-i18n="anno_txt">把标题改成 2027 增长复盘</span></div>
+            <div class="anim-ripple"></div>
+            <svg class="anim-cursor" viewBox="0 0 24 24" fill="none">
+              <path d="M4 3L10.5 21L13.2 13.8L20.5 11.2L4 3Z" fill="#000000" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tab 2: 3D Exploded Editable PPTX Layers -->
+        <div class="live-panel" data-panel="2">
+          <div class="layers-demo">
+            <div class="layers-stack">
+              <div class="layer-card layer-1">
+                <img id="layerImg" src="https://pptbench.dev/previews/canopy/slides/01.webp" alt="背景与实景图层">
+              </div>
+              <div class="layer-card layer-2">
+                <span class="layer-lbl">TEXT LAYER · EDITABLE PPTX</span>
+                <div style="font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#000">2026 环境进展报告</div>
+                <span class="layer-lbl">1600 × 900 · 16:9 NATIVE</span>
+              </div>
+              <div class="layer-card layer-3">
+                <span class="layer-lbl">VECTOR CHART</span>
+                <div class="layer-bars">
+                  <i style="height:38%"></i>
+                  <i style="height:64%"></i>
+                  <i style="height:82%"></i>
+                  <i style="height:100%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-tabs" id="liveTabs">
+        <button type="button" class="l-tab is-on" data-tab="0"><span class="sp">✦</span><span data-i18n="tab_1">选风格，直出代码</span></button>
+        <button type="button" class="l-tab" data-tab="1"><span class="sp">✦</span><span data-i18n="tab_2">画布点改与批注</span></button>
+        <button type="button" class="l-tab" data-tab="2"><span class="sp">✦</span><span data-i18n="tab_3">导出原生 PPTX</span></button>
+      </div>
+      <p class="live-cap" id="liveCap">复制源码或接入 MCP，按你的内容 1:1 复刻。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 4-Column Curated Style Gallery -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-bar rv">
+      <h2 class="sec-h2" data-i18n="gal_h2">24 套双语风格</h2>
+      <div class="cat-links" id="catLinks"></div>
+    </div>
+
+    <div class="gal-grid" id="galGrid"></div>
+
+    <div class="gal-more rv">
+      <a class="btn-solid btn-lg" href="/studio/" data-i18n="gal_all">查看全部 24 套</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Hairline Editorial Feature Index -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <h2 class="sec-h2-lg rv" data-i18n="feat_h2">PPTBench 功能</h2>
+
+    <div class="feat-rows">
+      <div class="feat-row rv">
+        <div class="feat-title">
+          <span data-i18n="r1_t">直接复制代码</span>
+          <span class="mini-tag">HTML</span>
+        </div>
+        <div class="fan-vis" aria-hidden="true">
+          <img src="https://pptbench.dev/previews/rise/slides/01.webp" alt="">
+          <img src="https://pptbench.dev/previews/still/slides/01.webp" alt="">
+          <img src="https://pptbench.dev/previews/canopy/slides/01.webp" alt="">
+        </div>
+        <p class="feat-desc" data-i18n="r1_p">精简 1600×900 源码与真实配图，贴给任意 AI 即可复用整套版式。</p>
+        <a class="u-link" href="/studio/#agent" data-i18n="r1_a">查看源码 →</a>
+      </div>
+
+      <div class="feat-row rv">
+        <div class="feat-title">
+          <span data-i18n="r2_t">MCP 直连工作台</span>
+          <span class="mini-tag">14 TOOLS</span>
+        </div>
+        <div class="cli-mini">
+          <div class="cli-tabs" id="cliTabs">
+            <button type="button" class="cli-tab is-on" data-ag="claude">Claude</button>
+            <button type="button" class="cli-tab" data-ag="cursor">Cursor</button>
+            <button type="button" class="cli-tab" data-ag="codex">Codex</button>
+            <button type="button" class="cli-tab" data-ag="windsurf">Windsurf</button>
+          </div>
+          <div class="cli-code" id="mcpCmd">claude mcp add --transport http pptbench https://pptbench.dev/api/mcp</div>
+        </div>
+        <p class="feat-desc" data-i18n="r2_p">一行命令接入 Claude、Cursor 与 Codex，AI 边写边在画布热更新。</p>
+        <button type="button" class="u-link" id="copyMcpBtn" data-i18n="r2_a">复制命令 →</button>
+      </div>
+
+      <div class="feat-row rv">
+        <div class="feat-title"><span data-i18n="r3_t">画布改字与批注</span></div>
+        <div class="feat-vis"><img src="https://pptbench.dev/previews/sunroom/slides/01.webp" alt="在线改字与批注"></div>
+        <p class="feat-desc" data-i18n="r3_p">在「我的项目」直接点改文字与配图，按 C 键在任意元素上留批注。</p>
+        <a class="u-link" href="/studio/#project" data-i18n="r3_a">打开我的项目 →</a>
+      </div>
+
+      <div class="feat-row rv">
+        <div class="feat-title"><span data-i18n="r4_t">中英双语资产</span></div>
+        <div class="feat-vis-blank"></div>
+        <p class="feat-desc" data-i18n="r4_p">24 套共 406 页原生中英文预览、源码与导出，一键切换。</p>
+        <a class="u-link" href="/studio/" data-i18n="r4_a">浏览风格库 →</a>
+      </div>
+
+      <div class="feat-row rv">
+        <div class="feat-title"><span data-i18n="r5_t">原生 PPTX 与离线网页</span></div>
+        <div class="feat-vis-blank"></div>
+        <p class="feat-desc" data-i18n="r5_p">DOM 精准转成可编辑文本框、表格与动效，也支持单文件离线 HTML。</p>
+        <a class="u-link" href="/studio/#project" data-i18n="r5_a">立即体验 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Pricing -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <h2 class="sec-h2-lg rv" data-i18n="pr_h2">定价</h2>
+    <div class="price-grid">
+      <div class="p-card rv" style="--d:0ms">
+        <div class="p-head"><b data-i18n="pr_free">免费版</b></div>
+        <div class="p-num"><strong id="freePrice">¥0</strong></div>
+        <ul class="p-list">
+          <li data-i18n="pf1">3 套双语风格</li>
+          <li data-i18n="pf2">在线改字与 C 键批注</li>
+          <li data-i18n="pf3">MCP 接入与离线 HTML 导出</li>
+        </ul>
+        <a class="btn-outline" href="/studio/" data-i18n="pr_free_cta">免费开始</a>
+      </div>
+
+      <div class="p-card is-dark rv" style="--d:90ms">
+        <div class="p-head">
+          <b>PPTBench Pro</b>
+          <span class="p-off" data-i18n="pr_off">首发 5 折</span>
+        </div>
+        <div class="p-num">
+          <strong id="proPrice">¥99</strong>
+          <s id="proOrig">¥199</s>
+        </div>
+        <ul class="p-list">
+          <li data-i18n="pp1">全部 24 套商业风格（406 页双语）</li>
+          <li data-i18n="pp2">全套源码复制与无限次可编辑 PPTX 导出</li>
+          <li data-i18n="pp3">一次买断，后续新增终身更新</li>
+        </ul>
+        <a class="btn-outline" href="/studio/#pro" data-i18n="pr_pro_cta">解锁 Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Monolithic Pre-Footer CTA -->
+<section class="mega-cta rv">
+  <div class="wrap">
+    <h2 data-i18n="mega_h2">好想法，不必等排版。</h2>
+    <a class="mega-btn" href="/studio/">
+      <span data-i18n="mega_btn">进入工作台</span>
+      <span class="mega-arr">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- 9. Pure Black Editorial Footer -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="/" class="foot-logo">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M9.0 85.5 C5.6 56.0 19.4 18.6 50.6 10.3 L50.6 34.4 C29.8 43.7 13.2 62.9 9.0 85.5 Z" fill="currentColor"/>
+          <path d="M9.4 88.6 C16.4 58.8 43.9 35.2 74.0 32.4 L77.5 56.3 C52.3 57.5 23.5 65.7 9.4 88.6 Z" fill="currentColor"/>
+          <path d="M9.4 89.7 C28.9 65.7 61.5 59.4 90.8 60.1 L91.0 89.7 L9.4 89.7 Z" fill="currentColor"/>
+        </svg>
+        <span>PPTBench</span>
+      </a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="fc_1">产品</h4>
+      <a href="/studio/" data-i18n="fl_1">风格库</a>
+      <a href="/studio/#project" data-i18n="fl_2">我的项目</a>
+      <a href="/studio/#compare" data-i18n="fl_3">风格对比</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="fc_2">集成</h4>
+      <a href="/studio/#agent">Claude Code</a>
+      <a href="/studio/#agent">Cursor / Codex</a>
+      <a href="/studio/#agent">MCP Server</a>
+      <a href="https://github.com/xintu1314/pptbench" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/pptbench" target="_blank" rel="noopener">npm</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="fc_3">方案</h4>
+      <a href="#pricing" data-i18n="fl_4">定价</a>
+      <a href="/studio/#pro">PPTBench Pro</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+import { initPPTBenchAuth } from '/auth-client.js';
+let authCtrl = null;
+/* Curated most photogenic, high-aesthetic decks for the hero Studio Display */
+const HERO_DECKS = [
+  { id: 'still', zh: 'STILL 间室', en: 'STILL', slides: [1, 3, 5, 8] },
+  { id: 'canopy', zh: 'Canopy 环境', en: 'Canopy', slides: [1, 3, 6, 9] },
+  { id: 'sunroom', zh: 'SUNROOM 日光', en: 'SUNROOM', slides: [1, 4, 6, 10] },
+  { id: 'rise', zh: 'RISE 述职', en: 'RISE', slides: [1, 3, 5, 8] },
+  { id: 'xiaochi', zh: '小池 课堂', en: 'XIAOCHI', slides: [1, 4, 5, 11] },
+  { id: 'fizz', zh: 'FIZZ 影院', en: 'FIZZ', slides: [1, 3, 5, 8] },
+];
+
+const STRIP_IDS = ['still', 'canopy', 'sunroom', 'rise', 'xiaochi', 'fizz', 'mint', 'heng', 'vector-photo', 'shift-2027'];
+const CURATED_FOUR = ['still', 'canopy', 'sunroom', 'xiaochi'];
+
+const I18N = {
+  zh: {
+    nav_wf: '工作台', nav_gal: '风格库', nav_feat: '功能', nav_pr: '定价',
+    nav_proj: '我的项目', nav_enter: '进入工作台',
+    hero_sub: '选风格，交给 AI，交付可编辑 PPT',
+    cta_start: '进入工作台', cta_proj: '我的项目',
+    tab_1: '选风格，直出代码', tab_2: '画布点改与批注', tab_3: '导出原生 PPTX',
+    cap_1: '复制源码或接入 MCP，按你的内容 1:1 复刻。',
+    cap_2: '直接点改文字与配图，按 C 键给 AI 留精准批注。',
+    cap_3: '导出原生可编辑 PowerPoint 图层与动画，或单文件离线网页。',
+    anno_txt: '把标题改成 2027 增长复盘',
+    gal_h2: '24 套双语风格', gal_all: '查看全部 24 套',
+    feat_h2: 'PPTBench 功能',
+    r1_t: '直接复制代码', r1_p: '精简 1600×900 源码与真实配图，贴给任意 AI 即可复用整套版式。', r1_a: '查看源码 →',
+    r2_t: 'MCP 直连工作台', r2_p: '一行命令接入 Claude、Cursor 与 Codex，AI 边写边在画布热更新。', r2_a: '复制命令 →',
+    r3_t: '画布改字与批注', r3_p: '在「我的项目」直接点改文字与配图，按 C 键在任意元素上留批注。', r3_a: '打开我的项目 →',
+    r4_t: '中英双语资产', r4_p: '24 套共 406 页原生中英文预览、源码与导出，一键切换。', r4_a: '浏览风格库 →',
+    r5_t: '原生 PPTX 与离线网页', r5_p: 'DOM 精准转成可编辑文本框、表格与动效，也支持单文件离线 HTML。', r5_a: '立即体验 →',
+    pr_h2: '定价', pr_free: '免费版', pr_free_cta: '免费开始', pr_off: '首发 5 折', pr_pro_cta: '解锁 Pro',
+    pf1: '3 套双语风格', pf2: '在线改字与 C 键批注', pf3: 'MCP 接入与离线 HTML 导出',
+    pp1: '全部 24 套商业风格（406 页双语）', pp2: '全套源码复制与无限次可编辑 PPTX 导出', pp3: '一次买断，后续新增终身更新',
+    mega_h2: '好想法，不必等排版。', mega_btn: '进入工作台',
+    fc_1: '产品', fc_2: '集成', fc_3: '方案',
+    fl_1: '风格库', fl_2: '我的项目', fl_3: '风格对比', fl_4: '定价',
+    all_cat: '精选',
+  },
+  en: {
+    nav_wf: 'Studio', nav_gal: 'Styles', nav_feat: 'Features', nav_pr: 'Pricing',
+    nav_proj: 'My Projects', nav_enter: 'Open Studio',
+    hero_sub: 'Pick a style. Generate with AI. Ship editable decks',
+    cta_start: 'Open Studio', cta_proj: 'My Projects',
+    tab_1: 'Pick style & code', tab_2: 'Point, edit & annotate', tab_3: 'Export native PPTX',
+    cap_1: 'Copy compact HTML or connect MCP so AI builds in your exact design system.',
+    cap_2: 'Edit copy inline and press C on any element to send targeted notes back to AI.',
+    cap_3: 'Convert live DOM layers into editable PowerPoint slides or offline HTML.',
+    anno_txt: 'Update headline to 2027 Growth Review',
+    gal_h2: '24 bilingual systems', gal_all: 'Explore all 24',
+    feat_h2: 'PPTBench features',
+    r1_t: 'Copy clean source', r1_p: 'Compact 1600×900 HTML/CSS with real photography, ready for any AI.', r1_a: 'Get source →',
+    r2_t: 'MCP connectors', r2_p: 'Connect Claude, Cursor, or Codex in one command with live canvas reload.', r2_a: 'Copy command →',
+    r3_t: 'Point and edit', r3_p: 'Edit text and images inline, or press C to annotate any element.', r3_a: 'Open Projects →',
+    r4_t: 'Bilingual ZH / EN', r4_p: 'All 24 decks (406 slides) ship with native Chinese & English previews and code.', r4_a: 'Browse styles →',
+    r5_t: 'Native PPTX & HTML', r5_p: 'Export editable PowerPoint text, tables, and motion — or a single offline HTML.', r5_a: 'Try it now →',
+    pr_h2: 'Pricing', pr_free: 'Free', pr_free_cta: 'Start free', pr_off: '50% OFF', pr_pro_cta: 'Unlock Pro',
+    pf1: '3 bilingual systems', pf2: 'Inline editing & C annotations', pf3: 'MCP server & offline HTML export',
+    pp1: 'All 24 commercial systems (406 slides)', pp2: 'Full source code & unlimited PPTX export', pp3: 'One-time license, lifetime updates',
+    mega_h2: 'Ideas shouldn’t wait for slides.', mega_btn: 'Get started',
+    fc_1: 'Product', fc_2: 'Integrations', fc_3: 'Plans',
+    fl_1: 'Styles', fl_2: 'My Projects', fl_3: 'Compare', fl_4: 'Pricing',
+    all_cat: 'Featured',
+  },
+};
+
+const state = {
+  lang: localStorage.getItem('slidebench-lang') === 'en' ? 'en' : 'zh',
+  screenLang: localStorage.getItem('slidebench-lang') === 'en' ? 'en' : 'zh',
+  deckIdx: 0,
+  slideIdx: 0,
+  activeBuf: 'A',
+  paused: false,
+  liveTab: 0,
+  templates: [],
+  categories: [],
+  activeCat: '精选',
+  mcpAgents: {},
+  activeAgent: 'claude',
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+let toastT = null, autoTimer = null;
+
+function toast(m) {
+  const el = $('#toast'); el.textContent = m; el.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 1900);
+}
+function slideUrl(id, num, lang) {
+  const p = String(num).padStart(2, '0');
+  return lang === 'en' ? `/previews/${id}/en/slides/${p}.webp` : `/previews/${id}/slides/${p}.webp`;
+}
+
+/* Smooth dual-buffer crossfade inside the Studio Display screen */
+function showMonitorSlide(instant = false) {
+  const d = HERO_DECKS[state.deckIdx];
+  const url = slideUrl(d.id, d.slides[state.slideIdx], state.screenLang);
+  const a = $('#slideA'), b = $('#slideB');
+  const nextEl = state.activeBuf === 'A' ? b : a;
+  const curEl = state.activeBuf === 'A' ? a : b;
+
+  if (instant) {
+    curEl.src = url;
+    curEl.className = 'screen-slide is-active';
+    nextEl.className = 'screen-slide';
+  } else {
+    nextEl.src = url;
+    nextEl.className = 'screen-slide';
+    requestAnimationFrame(() => {
+      curEl.className = 'screen-slide is-prev';
+      nextEl.className = 'screen-slide is-active';
+      state.activeBuf = state.activeBuf === 'A' ? 'B' : 'A';
+    });
+  }
+
+  /* Restart progress bar smoothly */
+  const bar = $('#barFill');
+  bar.style.animation = 'none';
+  bar.offsetHeight;
+  bar.style.animation = '';
+
+  renderDock();
+}
+
+function renderDock() {
+  const en = state.lang === 'en';
+  const cur = HERO_DECKS[state.deckIdx];
+  $('#deckDock').innerHTML = HERO_DECKS.map((d, i) => `
+    <button type="button" class="dock-pill${i === state.deckIdx ? ' is-on' : ''}" data-didx="${i}">${en ? d.en : d.zh}</button>
+  `).join('') + `<span class="dock-sep"></span>
+    <button type="button" class="dock-pill${state.screenLang === 'en' ? ' is-on' : ''}" id="dockLangBtn">${state.screenLang === 'en' ? 'EN' : '中文'}</button>
+    <a class="dock-pill" href="/studio/#style/${cur.id}">${en ? 'Open ↗' : '查看 ↗'}</a>`;
+}
+
+function startAutoPlay() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => {
+    if (state.paused) return;
+    state.deckIdx = (state.deckIdx + 1) % HERO_DECKS.length;
+    state.slideIdx = 0;
+    showMonitorSlide(false);
+  }, 4200);
+}
+
+/* Infinite gliding filmstrip */
+function renderFilmstrip() {
+  const mk = (id) => `
+    <a class="strip-card" href="/studio/#style/${id}">
+      <img src="${slideUrl(id, 1, state.lang)}" alt="${id}" loading="lazy" decoding="async">
+    </a>`;
+  const row = STRIP_IDS.map(mk).join('');
+  $('#stripTrack').innerHTML = row + row;
+}
+
+/* 4-Column Gallery with curated beauty first + 3D hover tilt */
+function renderGallery() {
+  const allLbl = I18N[state.lang].all_cat;
+  const cats = [allLbl, ...state.categories.slice(0, 4)];
+  $('#catLinks').innerHTML = cats.map((c) => `
+    <button type="button" class="cat-link${c === state.activeCat ? ' is-on' : ''}" data-cat="${c}">${c}</button>
+  `).join('');
+
+  let list;
+  if (state.activeCat === allLbl) {
+    const map = new Map(state.templates.map((t) => [t.id, t]));
+    list = CURATED_FOUR.map((id) => map.get(id)).filter(Boolean);
+    if (list.length < 4) list = state.templates.slice(0, 4);
+  } else {
+    list = state.templates.filter((t) => t.category === state.activeCat).slice(0, 4);
+  }
+  const en = state.lang === 'en';
+  $('#galGrid').innerHTML = list.map((t, i) => `
+    <a class="t-card rv is-in" style="--d:${i * 70}ms" href="/studio/#style/${encodeURIComponent(t.id)}">
+      <div class="t-thumb">
+        <img src="${t.collageUrl || t.coverUrl}" alt="${t.name}" loading="lazy" decoding="async">
+      </div>
+      <div class="t-name">${t.name}</div>
+      <div class="t-meta">${t.pages}${en ? ' slides' : ' 页'} · ${t.tier === 'free' ? 'Free' : 'Pro'}</div>
+    </a>
+  `).join('');
+
+  $$('#galGrid .t-card').forEach((card) => {
+    const thumb = card.querySelector('.t-thumb');
+    card.addEventListener('pointermove', (ev) => {
+      const r = thumb.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - 0.5;
+      const y = (ev.clientY - r.top) / r.height - 0.5;
+      thumb.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-5px)`;
+    });
+    card.addEventListener('pointerleave', () => { thumb.style.transform = ''; });
+  });
+}
+
+function renderMcp() {
+  const ag = state.mcpAgents[state.activeAgent] || Object.values(state.mcpAgents)[0];
+  if (ag) $('#mcpCmd').textContent = ag.cmd;
+}
+
+function renderLiveTab() {
+  $$('.live-panel').forEach((p, i) => p.classList.toggle('is-on', i === state.liveTab));
+  $$('#liveTabs .l-tab').forEach((b, i) => b.classList.toggle('is-on', i === state.liveTab));
+  $('#liveCap').textContent = I18N[state.lang][`cap_${state.liveTab + 1}`];
+}
+
+function applyLang() {
+  const dict = I18N[state.lang];
+  document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+  $('#langBtn').textContent = state.lang === 'en' ? '中' : 'EN';
+  $$('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
+  $('#freePrice').textContent = state.lang === 'en' ? '$0' : '¥0';
+  $('#proPrice').textContent = state.lang === 'en' ? '$14.9' : '¥99';
+  $('#proOrig').textContent = state.lang === 'en' ? '$29' : '¥199';
+  $('#splitImg').src = slideUrl('still', 1, state.lang);
+  $('#editImg').src = slideUrl('rise', 1, state.lang);
+  $('#layerImg').src = slideUrl('canopy', 1, state.lang);
+  state.activeCat = dict.all_cat;
+  state.screenLang = state.lang;
+  showMonitorSlide(true);
+  renderFilmstrip();
+  renderLiveTab();
+}
+
+/* Scroll-driven 3D monitor unfold + cursor parallax */
+const monitorStage = $('#monitorStage');
+const monitorRig = $('#monitorRig');
+let scrollRx = 3.5, mouseRx = 0, mouseRy = 0;
+
+function updateRigTransform() {
+  const rx = (scrollRx + mouseRx).toFixed(2);
+  const ry = mouseRy.toFixed(2);
+  monitorRig.style.setProperty('--rx', `${rx}deg`);
+  monitorRig.style.setProperty('--ry', `${ry}deg`);
+}
+window.addEventListener('scroll', () => {
+  const t = Math.min(1, Math.max(0, window.scrollY / 380));
+  scrollRx = 3.5 * (1 - t);
+  updateRigTransform();
+}, { passive: true });
+
+monitorStage.addEventListener('pointerenter', () => {
+  state.paused = true;
+  monitorStage.classList.add('is-paused');
+});
+monitorStage.addEventListener('pointermove', (e) => {
+  const r = monitorStage.getBoundingClientRect();
+  const nx = (e.clientX - r.left) / r.width - 0.5;
+  const ny = (e.clientY - r.top) / r.height - 0.5;
+  mouseRy = nx * 5.2;
+  mouseRx = -ny * 3.8;
+  updateRigTransform();
+});
+monitorStage.addEventListener('pointerleave', () => {
+  state.paused = false;
+  monitorStage.classList.remove('is-paused');
+  mouseRx = 0; mouseRy = 0;
+  updateRigTransform();
+});
+
+/* Scroll-triggered IntersectionObserver for crisp staggered reveals & hairline draw */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+$$('.rv').forEach((el) => io.observe(el));
+
+async function loadData() {
+  const [tr, mr] = await Promise.all([
+    fetch(`/api/templates?lang=${state.lang}`),
+    fetch('/api/mcp-config'),
+  ]);
+  const td = await tr.json();
+  const md = await mr.json();
+  state.templates = td.templates || [];
+  state.categories = td.categories || [];
+  state.mcpAgents = md.agents || {};
+  renderGallery();
+  renderMcp();
+}
+
+/* Events */
+$('#langBtn').addEventListener('click', () => {
+  state.lang = state.lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('slidebench-lang', state.lang);
+  applyLang();
+  authCtrl?.refreshLang?.();
+  loadData();
+});
+$('#monitorScreen').addEventListener('click', () => {
+  state.slideIdx = (state.slideIdx + 1) % HERO_DECKS[state.deckIdx].slides.length;
+  showMonitorSlide(false);
+});
+$('#deckDock').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-didx]');
+  if (b) {
+    state.deckIdx = Number(b.dataset.didx);
+    state.slideIdx = 0;
+    showMonitorSlide(false);
+    startAutoPlay();
+    return;
+  }
+  if (e.target.id === 'dockLangBtn') {
+    state.screenLang = state.screenLang === 'zh' ? 'en' : 'zh';
+    showMonitorSlide(false);
+  }
+});
+$('#liveTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  state.liveTab = Number(b.dataset.tab);
+  renderLiveTab();
+});
+$('#catLinks').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  state.activeCat = b.dataset.cat;
+  renderGallery();
+});
+$('#cliTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ag]');
+  if (!b) return;
+  state.activeAgent = b.dataset.ag;
+  $$('#cliTabs .cli-tab').forEach((x) => x.classList.toggle('is-on', x === b));
+  renderMcp();
+});
+$('#copyMcpBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText($('#mcpCmd').textContent);
+  toast(state.lang === 'en' ? 'Copied command' : '已复制命令');
+});
+
+applyLang();
+startAutoPlay();
+loadData();
+initPPTBenchAuth({
+  getLang: () => state.lang,
+  toast,
+}).then((c) => { authCtrl = c; });
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "id": "folio-prism",
+  "order": 23,
+  "name": "棱镜数据平台方案",
+  "en": "PRISM Data Cloud",
+  "subtitle": "B2B 科技 · 玻璃棱镜方案",
+  "category": "数据方案",
+  "collection": "flagship",
+  "pages": 8,
+  "aspect": "16:9",
+  "interactive": [
+    "自动播放",
+    "键盘导航",
+    "全屏放映"
+  ],
+  "swatch": [
+    "#1651ed",
+    "#081e56",
+    "#e3edff",
+    "#ffffff"
+  ],
+  "summary": "FOLIO 三大母题之一：通透冰蓝渐变底 + 玻璃棱镜 3D 视觉 + 悬浮毛玻璃数据卡，精准匹配 SaaS / 数据中台 / 企业数字化方案。",
+  "typography": {
+    "display": "Helvetica Neue Bold / PingFang SC",
+    "body": "Helvetica Neue / PingFang SC",
+    "mono": "Tabular Nums"
+  },
+  "collageSlides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "slideTitles": [
+    "封面 · 让数据同频",
+    "目录 · 试点/治理/推广",
+    "关键指标 · 48家/15分钟/98%",
+    "趋势分析 · 日报提速 87.5%",
+    "数据治理 · 同一笔退款只扣一次",
+    "前后对比 · 从核对表到只看差异",
+    "阶梯路径 · 分三批接入门店",
+    "尾页 · 从一张日报开始"
+  ],
+  "deckPath": "_shared/Folio.html",
+  "deckHash": "prism/1",
+  "folioKey": "prism",
+  "sourcePath": null,
+  "pdfPath": null,
+  "htmlSizeKB": 18786
+}

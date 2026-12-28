@@ -1,0 +1,52 @@
+{
+  "name": "pptbench",
+  "version": "0.2.0",
+  "description": "HTML PPT template style library & MCP visual presentation workbench for AI coding agents (Claude Code, Cursor, Codex, Windsurf, Antigravity).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://pptbench.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xintu1314/pptbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xintu1314/pptbench/issues"
+  },
+  "keywords": [
+    "pptbench",
+    "html-ppt",
+    "slides",
+    "presentation",
+    "pptx",
+    "mcp",
+    "mcp-server",
+    "ai-agent",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity"
+  ],
+  "bin": {
+    "pptbench": "bin/pptbench.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "site/",
+    "workbench/",
+    "scripts/",
+    "templates/",
+    "previews/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  }
+}

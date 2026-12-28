@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PPTBench Studio — HTML PPT 模板风格库与 MCP 可视化工作台</title>
+<meta name="description" content="24 套中英双语 HTML PPT 模板风格库、可视化在线编辑工作台、原生可编辑 PPTX 导出与 MCP 接口。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PPTBench">
+<meta property="og:title" content="PPTBench Studio — AI 时代的 PPT 工作台">
+<meta property="og:description" content="选风格，交给 AI，交付可编辑 PPT。支持中英双语预览、源码一键复制与原生 PPTX 导出。">
+<meta property="og:url" content="https://pptbench.dev/studio/">
+<meta property="og:image" content="https://pptbench.dev/site/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PPTBench Studio — AI 时代的 PPT 工作台">
+<meta name="twitter:image" content="https://pptbench.dev/site/og-cover.png">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/auth-modal.css">
+</head>
+<body>
+<div class="sb-backdrop" id="sbBackdrop" hidden></div>
+
+<!-- Floating Frosted-Porcelain Sidebar (AppBench Signature Shell) -->
+<aside class="sb-sidebar" id="sbSidebar" aria-label="主导航">
+  <div class="sb-side-head">
+    <a href="#gallery" class="brand-link" id="brandHome">
+      <svg class="logo-svg" width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M9.0 85.5 C5.6 56.0 19.4 18.6 50.6 10.3 L50.6 34.4 C29.8 43.7 13.2 62.9 9.0 85.5 Z" fill="currentColor"/>
+        <path d="M9.4 88.6 C16.4 58.8 43.9 35.2 74.0 32.4 L77.5 56.3 C52.3 57.5 23.5 65.7 9.4 88.6 Z" fill="currentColor"/>
+        <path d="M9.4 89.7 C28.9 65.7 61.5 59.4 90.8 60.1 L91.0 89.7 L9.4 89.7 Z" fill="currentColor"/>
+      </svg>
+      <b>PPTBench</b>
+    </a>
+    <a href="/" class="brand-home-pill" title="返回产品官网首页" style="font-size:11px;font-weight:600;color:var(--muted);padding:3px 8px;border-radius:999px;border:1px solid var(--line);text-decoration:none;margin-left:auto;white-space:nowrap;flex-shrink:0">官网 ↗</a>
+    <button class="sb-close-btn" id="sbCloseBtn" type="button" aria-label="关闭导航菜单">×</button>
+  </div>
+
+  <div class="sb-side-scroll">
+    <div class="sb-side-sec">
+      <div class="sb-side-k" data-i18n="nav_lib">模板风格库</div>
+      <nav class="mode sb-nav-list" id="sideNav" role="group" aria-label="视图切换">
+        <div class="sb-tree is-open has-active" data-tree="library">
+          <button class="sb-tree-head" type="button" aria-expanded="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg>
+            <span class="sb-tree-lbl" data-i18n="nav_styles">演示风格</span>
+            <span class="sb-tree-pm" aria-hidden="true"></span>
+          </button>
+          <div class="sb-tree-list">
+            <button data-view="gallery" data-col="all" class="is-on">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="9.5" rx="1.8"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="15.5" width="7.5" height="5.5" rx="1.5"/></svg>
+              <span class="nav-lbl" data-i18n="nav_all">全部模板</span>
+              <em class="sb-cnt" id="cntAll">—</em>
+            </button>
+            <button data-view="gallery" data-col="free">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="nav-lbl" data-i18n="nav_free">免费开放</span>
+              <em class="sb-cnt" id="cntFree">—</em>
+            </button>
+            <button data-view="gallery" data-col="pro">
+              <svg viewBox="0 0 24 24"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.6 12 17.6 6.2 20.6 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/></svg>
+              <span class="nav-lbl" data-i18n="nav_pro">Pro 旗舰</span>
+              <em class="sb-cnt" id="cntPro">—</em>
+            </button>
+            <button data-view="gallery" data-col="liked">
+              <svg viewBox="0 0 24 24"><path d="M12 20.4l-1.3-1.2C5.6 14.6 2.5 11.8 2.5 8.3A4.7 4.7 0 0 1 7.2 3.6c1.8 0 3.5.9 4.8 2.3 1.3-1.4 3-2.3 4.8-2.3a4.7 4.7 0 0 1 4.7 4.7c0 3.5-3.1 6.3-8.2 10.9L12 20.4Z"/></svg>
+              <span class="nav-lbl" data-i18n="nav_liked">我的收藏</span>
+              <em class="sb-cnt" id="cntLiked">0</em>
+            </button>
+          </div>
+        </div>
+
+        <div class="sb-side-k sb-side-k-in" data-i18n="nav_work">工作流</div>
+        <button data-view="project">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+          <span class="nav-lbl" data-i18n="nav_project">我的项目</span>
+          <em class="sb-cnt" id="cntProjects">0</em>
+        </button>
+        <button data-view="compare">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg>
+          <span class="nav-lbl" data-i18n="nav_compare">风格对比</span>
+        </button>
+        <button data-view="agent">
+          <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span class="nav-lbl" data-i18n="nav_agent">AI / MCP 接入</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sb-side-sec">
+      <div class="sb-side-k" data-i18n="nav_scenes">场景索引</div>
+      <div class="sb-scene-tags" id="sideScenes"></div>
+    </div>
+  </div>
+
+  <!-- Pro Card (Monochrome) -->
+  <div class="sb-side-foot">
+    <button class="sb-pro-card" id="sideProBtn" type="button">
+      <div class="sb-pro-top">
+        <b id="sideProTitle">Pro 买断</b>
+        <span id="sideProPrice">¥99</span>
+      </div>
+      <div class="sb-pro-sub" id="sideProSub">24 套双语源码 · MCP</div>
+    </button>
+  </div>
+</aside>
+
+<!-- Floating Frosted-Porcelain Top Bar -->
+<header class="top">
+  <div class="mob-bar-left">
+    <button class="mob-menu-btn" id="mobMenuBtn" type="button" aria-label="打开导航菜单">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#gallery" class="mob-brand-link"><b>PPTBench</b></a>
+  </div>
+
+  <div class="center">
+    <!-- Gallery Header Bar -->
+    <div class="top-mod-bar" id="galleryTopBar">
+      <h1 class="top-mod-title" id="galleryTopTitle" data-i18n="top_gallery_title">HTML PPT 风格库</h1>
+      <span class="top-mod-sep" aria-hidden="true"></span>
+      <nav class="cats" id="cats" aria-label="场景分类">
+        <div class="glider" id="catGlider" aria-hidden="true"></div>
+      </nav>
+      <div class="top-search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2L20.5 20.5"/></svg>
+        <input type="search" id="searchInput" placeholder="搜索风格、配色或场景…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="seg-ctrl" id="thumbModeSeg" role="group" aria-label="缩略图模式">
+        <button type="button" class="is-on" data-tmode="collage" data-i18n="mode_collage">拼图</button>
+        <button type="button" data-tmode="cover" data-i18n="mode_cover">封面</button>
+      </div>
+      <span class="top-mod-count" id="galleryCount">24 套</span>
+    </div>
+
+    <!-- Detail View Bar -->
+    <div class="detail-bar" id="detailBar" hidden>
+      <button class="back-btn" id="backBtn" type="button" data-i18n="btn_back">← 返回</button>
+      <span class="sw" id="detailSwatch"></span>
+      <span class="detail-name" id="detailName">—</span>
+      <span class="detail-en" id="detailEn">—</span>
+      <!-- Bilingual ZH | EN Slide Deck Switcher (AppBench .ui-lang-seg) -->
+      <div class="seg-ctrl detail-lang-seg" id="detailDeckLang" role="group" aria-label="PPT 语言版本">
+        <button type="button" class="is-on" data-dlang="zh">中</button>
+        <button type="button" data-dlang="en">EN</button>
+      </div>
+      <div class="seg-ctrl detail-tabs" id="detailTabs" role="tablist">
+        <button type="button" class="is-on" data-dtab="slides" data-i18n="tab_slides">全页画布</button>
+        <button type="button" data-dtab="live" data-i18n="tab_live">在线演示</button>
+        <button type="button" data-dtab="spec" data-i18n="tab_spec">源码与规范</button>
+      </div>
+      <div class="detail-acts">
+        <button class="ghost-btn" id="detailForkBtn" type="button" title="一键将当前 PPT 全套页面直接载入「我的项目」在线编辑">载入到我的项目</button>
+        <button class="ghost-btn" id="detailPptxBtn" type="button" title="导出 16:9 原生可编辑 + 带动画 PPTX">导出 PPTX</button>
+        <a class="ghost-btn" id="detailPdfBtn" target="_blank" rel="noopener" hidden>PDF</a>
+        <button class="ghost-btn" id="detailCopyCodeBtn" type="button">复制代码</button>
+        <button class="apply-btn" id="detailPlayBtn" type="button">▶ 全屏播放</button>
+      </div>
+    </div>
+
+    <!-- My Projects Top Bar (AppBench-style AI PPT Studio) -->
+    <div class="detail-bar proj-top-bar" id="projectTopBar" hidden>
+      <div class="proj-switcher">
+        <span class="proj-dot"></span>
+        <select id="projSelect" aria-label="选择项目"></select>
+      </div>
+      <div class="seg-ctrl" id="projViewSeg" role="group" aria-label="视图模式">
+        <button type="button" data-pview="overview">总览</button>
+        <button type="button" class="is-on" data-pview="edit">编辑</button>
+      </div>
+      <button class="ghost-btn" id="projNewBtn" type="button" title="基于模板新建项目">+ 新建</button>
+      <button class="ghost-btn" id="projImportBtn" type="button" title="导入 AI 生成的 HTML PPT 文件或源码">导入</button>
+      <button class="ghost-btn proj-ico-btn" id="projRenameBtn" type="button" title="重命名项目">✎</button>
+      <button class="ghost-btn proj-ico-btn is-danger-ghost" id="projDeleteBtn" type="button" title="删除项目">✕</button>
+      <div class="detail-acts">
+        <button class="ghost-btn" id="projAnnotateBtn" type="button" title="按 C 键点选画布元素留批注给 AI">批注</button>
+        <button class="ghost-btn" id="projFeedbackBtn" type="button" title="查看批注反馈列表">反馈<span class="fb-badge" id="projFbCount">0</span></button>
+        <button class="ghost-btn" id="projCodeToggleBtn" type="button" title="编辑当前页 HTML / CSS 源码">源码</button>
+        <button class="ghost-btn" id="projSaveBtn" type="button" title="保存修改 (⌘S)">保存</button>
+        <button class="ghost-btn" id="projExportHtmlBtn" type="button" title="打包全部配图为 100% 离线单文件 HTML">HTML</button>
+        <button class="ghost-btn" id="projExportPptxBtn" type="button" title="导出 16:9 原生可编辑 + 带动画 PPTX">PPTX</button>
+        <button class="apply-btn" id="projPresentBtn" type="button">▶ 放映</button>
+      </div>
+    </div>
+
+    <!-- Section Bar (Compare / Agent) -->
+    <div class="top-mod-bar" id="sectionTopBar" hidden>
+      <h2 class="top-mod-title" id="sectionTopTitle">—</h2>
+      <span class="top-mod-sep" aria-hidden="true"></span>
+      <span class="top-mod-sub" id="sectionTopSub">—</span>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button class="lang-btn" id="uiLangBtn" type="button" title="切换界面语言 中 / EN">EN</button>
+    <button class="theme-toggle" id="themeBtn" type="button" title="切换浅色 / 暗色主题" aria-label="切换主题">
+      <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg>
+    </button>
+    <div data-auth-mount="studio"></div>
+  </div>
+</header>
+
+<!-- Main Stage -->
+<main class="stage" id="stage">
+  <!-- 1. Collage Gallery -->
+  <section class="gallery" id="gallerySec">
+    <div class="grid" id="grid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p>没有匹配的 PPT 模板风格</p>
+      <button class="apply-btn" id="resetFilterBtn" type="button">重置筛选</button>
+    </div>
+  </section>
+
+  <!-- 2. Detail View -->
+  <section class="detail-stage" id="detailSec" hidden>
+    <!-- 2a. Multi-Slide Canvas Board -->
+    <div class="slides-board-wrap" id="detailSlidesPane">
+      <div class="board-toolbar">
+        <div class="board-meta">
+          <span class="board-summary" id="detailSummary"></span>
+          <div class="board-tags" id="detailTags"></div>
+        </div>
+        <div class="board-controls">
+          <span class="board-lbl">网格密度</span>
+          <div class="seg-ctrl" id="colsSeg">
+            <button type="button" data-cols="2">2 列</button>
+            <button type="button" class="is-on" data-cols="3">3 列</button>
+            <button type="button" data-cols="4">4 列</button>
+          </div>
+        </div>
+      </div>
+      <div class="slides-grid" id="slidesGrid" data-cols="3"></div>
+    </div>
+
+    <!-- 2b. Live Interactive Deck Player -->
+    <div class="live-pane" id="detailLivePane" hidden>
+      <div class="live-frame-shell">
+        <iframe id="liveDeckFrame" title="在线交互演示" allowfullscreen></iframe>
+      </div>
+      <div class="live-foot">
+        <span><code>←</code> <code>→</code> 翻页 · <code>F</code> 全屏</span>
+        <a id="liveOpenTab" target="_blank" rel="noopener">新窗口放映 ↗</a>
+      </div>
+    </div>
+
+    <!-- 2c. Source Code & Design Tokens Spec -->
+    <div class="spec-pane" id="detailSpecPane" hidden>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-card-head">
+            <h3>色板 Palette</h3>
+          </div>
+          <div class="palette-row" id="specPalette"></div>
+          <div class="spec-typo" id="specTypo"></div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-card-head">
+            <h3>缩略拼图</h3>
+          </div>
+          <div class="spec-collage-box">
+            <img id="specCollageImg" alt="缩略拼图预览">
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-grid spec-grid-code">
+        <div class="spec-card">
+          <div class="spec-card-head">
+            <h3>设计指南 <code>guide.md</code></h3>
+          </div>
+          <div class="guide-md" id="specGuide"></div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-card-head">
+            <h3>Design Tokens <code>tokens.css</code></h3>
+            <button class="mini-copy-btn" id="copyTokensBtn" type="button">复制 CSS</button>
+          </div>
+          <pre class="code-pre" id="specTokens"></pre>
+        </div>
+      </div>
+
+      <div class="spec-card spec-prompt-card">
+        <div class="spec-card-head">
+          <div>
+            <h3>模板源码（直接复制给 AI）</h3>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="ghost-btn" id="copyPromptFallbackBtn" type="button">复制提示词</button>
+            <button class="apply-btn" id="copyFullCodeBtn" type="button">复制代码</button>
+          </div>
+        </div>
+        <pre class="code-pre code-pre-tall" id="specCodePre">加载中…</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MY PROJECTS (ONLINE WYSIWYG PPT EDITOR) -->
+  <section class="project-workspace" id="projectSec" hidden>
+    <div class="proj-empty" id="projEmpty" hidden>
+      <div class="proj-empty-card">
+        <span class="ag-pill">MY PROJECTS</span>
+        <h2>我的项目</h2>
+        <p>选一套风格新建，或导入 AI 生成的 HTML PPT。</p>
+        <div class="proj-empty-acts">
+          <button class="apply-btn" id="projEmptyNewBtn" type="button">+ 新建项目</button>
+          <button class="ghost-btn" id="projEmptyImportBtn" type="button">导入 HTML</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Slide Overview Board -->
+    <div class="proj-overview-wrap" id="projOverviewWrap" hidden>
+      <div class="proj-ov-head">
+        <div>
+          <b id="projOvTitle">画布总览</b>
+          <span id="projOvSub">点击任意一页编辑</span>
+        </div>
+        <div class="proj-ov-acts">
+          <span class="proj-live-pill"><i class="live-dot"></i> MCP 就绪</span>
+        </div>
+      </div>
+      <div class="proj-ov-grid" id="projOvGrid"></div>
+    </div>
+
+    <div class="proj-studio" id="projStudio" hidden>
+      <!-- Left Filmstrip -->
+      <aside class="proj-rail">
+        <div class="proj-rail-head">
+          <b>幻灯片页面</b>
+          <span id="projSlideCount">0 页</span>
+        </div>
+        <div class="proj-slide-list" id="projSlideList"></div>
+        <div class="proj-add-box">
+          <span class="proj-add-lbl">+ 添加新页</span>
+          <div class="proj-add-grid">
+            <button type="button" data-add-layout="cover">封面</button>
+            <button type="button" data-add-layout="kpi">指标卡</button>
+            <button type="button" data-add-layout="chart">柱状图</button>
+            <button type="button" data-add-layout="table">表格</button>
+            <button type="button" data-add-layout="closing">结束页</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Live WYSIWYG Canvas + Toolbar -->
+      <div class="proj-canvas-col">
+        <div class="proj-toolbar">
+          <div class="proj-tb-group">
+            <button type="button" data-exec="bold" title="加粗 (⌘B)"><b>B</b></button>
+            <button type="button" data-exec="italic" title="斜体 (⌘I)"><i>I</i></button>
+            <button type="button" id="tbFontDown" title="缩小选中文字">A-</button>
+            <button type="button" id="tbFontUp" title="放大选中文字">A+</button>
+            <label class="tb-color-lbl" title="文字颜色">
+              <span>色</span>
+              <input type="color" id="tbColorInput" value="#1845f5">
+            </label>
+          </div>
+          <span class="proj-tb-sep"></span>
+          <div class="proj-tb-group">
+            <button type="button" data-exec="justifyLeft" title="左对齐">左</button>
+            <button type="button" data-exec="justifyCenter" title="居中">中</button>
+            <button type="button" data-exec="justifyRight" title="右对齐">右</button>
+          </div>
+          <span class="proj-tb-sep"></span>
+          <div class="proj-tb-group">
+            <button type="button" id="tbAddText">+ 文本框</button>
+            <button type="button" id="tbReplaceImg">替换配图</button>
+            <input type="file" id="tbImgFile" accept="image/*" hidden>
+          </div>
+          <span class="proj-save-hint" id="projSaveStatus">点击文字编辑</span>
+        </div>
+
+        <div class="proj-canvas-stage" id="projCanvasStage">
+          <div class="proj-ann-banner" id="projAnnBanner" hidden>批注模式：点击元素留批注 · Esc 退出</div>
+          <div class="proj-canvas-scaler" id="projCanvasScaler">
+            <iframe id="projEditorFrame" title="在线可视化 PPT 编辑器"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Right Feedback Drawer (AppBench C-Key Annotations) -->
+      <aside class="proj-fb-drawer" id="projFbDrawer" hidden>
+        <div class="proj-code-head">
+          <b>批注 (<span id="projFbDrawerCnt">0</span>)</b>
+          <button class="apply-btn" id="projCopyFbBtn" type="button">复制给 AI</button>
+        </div>
+        <div class="proj-fb-tip">按 <code>C</code> 键点击画布元素添加批注。</div>
+        <div class="proj-fb-list" id="projFbList"></div>
+      </aside>
+
+      <!-- Optional Right Code Drawer -->
+      <aside class="proj-code-drawer" id="projCodeDrawer" hidden>
+        <div class="proj-code-head">
+          <div class="seg-ctrl" id="projCodeTabSeg">
+            <button type="button" class="is-on" data-ctab="html">当前页 HTML</button>
+            <button type="button" data-ctab="css">主题 CSS</button>
+          </div>
+          <button class="apply-btn" id="projApplyCodeBtn" type="button">应用代码</button>
+        </div>
+        <textarea id="projCodeArea" spellcheck="false"></textarea>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Compare Mode -->
+  <section class="gallery compare-sec" id="compareSec" hidden>
+    <div class="compare-bar">
+      <div class="compare-picker">
+        <label for="cmpLeft">模板 A</label>
+        <select id="cmpLeft"></select>
+      </div>
+      <span class="compare-vs">VS</span>
+      <div class="compare-picker">
+        <label for="cmpRight">模板 B</label>
+        <select id="cmpRight"></select>
+      </div>
+    </div>
+    <div class="compare-cols" id="compareCols"></div>
+  </section>
+
+  <!-- 5. AI & MCP Hub -->
+  <section class="gallery agent-sec" id="agentSec" hidden>
+    <div class="ag-quick-grid">
+      <div class="ag-card">
+        <div class="ag-card-top">
+          <span class="ag-pill">CLI &amp; MCP</span>
+          <button class="mini-copy-btn" type="button" data-copy-text="npx -y pptbench serve">复制</button>
+        </div>
+        <h3>本地工作台与 MCP</h3>
+        <p>14 个 MCP 工具 · 本地导出原生可编辑 PPTX</p>
+        <pre class="code-pre">npx -y pptbench serve</pre>
+      </div>
+
+      <div class="ag-card is-gold-card">
+        <div class="ag-card-top">
+          <span class="ag-pill is-gold">PRO · ¥99</span>
+          <button class="mini-copy-btn" id="agProActionBtn" type="button">🔒 解锁 Pro</button>
+        </div>
+        <h3 id="agProCardTitle">PPTBench Pro</h3>
+        <p>24 套双语源码 · 绑定 2 台设备</p>
+        <pre class="code-pre" id="agActivateCmd">npx -y pptbench activate [开通后显示授权码]</pre>
+      </div>
+    </div>
+
+    <!-- 5-Agent MCP Config Panel -->
+    <div class="spec-card ag-mcp-panel">
+      <div class="spec-card-head">
+        <div>
+          <h3>挂载 MCP</h3>
+        </div>
+        <div class="seg-ctrl" id="agMcpTabs">
+          <button type="button" class="is-on" data-agent="claude">Claude Code</button>
+          <button type="button" data-agent="cursor">Cursor</button>
+          <button type="button" data-agent="codex">Codex</button>
+          <button type="button" data-agent="windsurf">Windsurf</button>
+          <button type="button" data-agent="antigravity">Antigravity</button>
+        </div>
+      </div>
+      <div id="agMcpBody"></div>
+    </div>
+
+    <!-- Direct Code Copy Box -->
+    <div class="spec-card ag-prompt-box">
+      <div class="spec-card-head">
+        <div>
+          <h3>复制风格源码</h3>
+        </div>
+        <div class="ag-picker-row">
+          <select id="agTplSelect"></select>
+          <div class="seg-ctrl" id="agLangSeg">
+            <button type="button" class="is-on" data-aglang="zh">中</button>
+            <button type="button" data-aglang="en">EN</button>
+          </div>
+          <button class="apply-btn" id="agCopyCodeBtn" type="button">直接复制代码</button>
+        </div>
+      </div>
+      <pre class="code-pre code-pre-tall" id="agCodePre">加载中…</pre>
+    </div>
+  </section>
+</main>
+
+<!-- Create New Project Modal -->
+<div class="modal-bg" id="newProjModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="新建 PPT 项目">
+    <div class="pro-head">
+      <span class="pro-pill">NEW PROJECT</span>
+      <button class="pro-close" id="newProjClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <h3 class="modal-ttl">新建可编辑 HTML PPT 项目</h3>
+    <div class="form-field">
+      <label for="newProjName">项目名称</label>
+      <input id="newProjName" type="text" placeholder="例如：2026 Q4 业务复盘报告" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <label for="newProjTpl">选择视觉风格母版</label>
+      <select id="newProjTpl"></select>
+    </div>
+    <div class="form-field">
+      <label>初始页面模式</label>
+      <div class="seg-ctrl" id="newProjModeSeg">
+        <button type="button" class="is-on" data-pmode="full">原版全页 (16–20页 1:1 导入)</button>
+        <button type="button" data-pmode="starter">5 页精简骨架</button>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>初始语言版本</label>
+      <div class="seg-ctrl" id="newProjLangSeg">
+        <button type="button" class="is-on" data-plang="zh">中文版</button>
+        <button type="button" data-plang="en">English Edition</button>
+      </div>
+    </div>
+    <div class="modal-acts">
+      <button class="ghost-btn" id="newProjCancel" type="button">取消</button>
+      <button class="apply-btn" id="newProjSubmit" type="button">创建并进入编辑</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import AI-Generated HTML PPT Modal -->
+<div class="modal-bg" id="importHtmlModal" hidden>
+  <div class="modal import-modal" role="dialog" aria-modal="true" aria-label="导入 AI 生成的 HTML PPT">
+    <div class="pro-head">
+      <span class="pro-pill">IMPORT AI DECK</span>
+      <button class="pro-close" id="impHtmlClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <h3 class="modal-ttl">导入 AI 写好的 HTML PPT 到我的项目</h3>
+    <p class="pro-sub">支持上传本地 <code>.html</code> 文件或直接粘贴 AI 生成的单文件代码，系统会自动拆解全部页面（含图表与配图），导入后即可可视化改字、批注并导出离线 HTML / 可编辑 PPTX。</p>
+    <div class="form-field">
+      <label for="impHtmlName">项目名称</label>
+      <input id="impHtmlName" type="text" placeholder="例如：2026 AI 产品战略汇报" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <label for="impHtmlText" style="margin:0">HTML 源码（或选择本地文件）</label>
+        <button class="ghost-btn" id="impHtmlPickBtn" type="button" style="height:28px;padding:0 10px;font-size:12px">📁 选择 .html 文件</button>
+        <input id="impHtmlFile" type="file" accept=".html,.htm" hidden>
+      </div>
+      <textarea id="impHtmlText" class="imp-textarea" placeholder="粘贴 <!doctype html>... 完整代码，或点击右上角选择本地 .html 文件" spellcheck="false"></textarea>
+    </div>
+    <div class="modal-acts">
+      <button class="ghost-btn" id="impHtmlCancel" type="button">取消</button>
+      <button class="apply-btn" id="impHtmlSubmit" type="button">解析并导入工作台</button>
+    </div>
+  </div>
+</div>
+
+<!-- PPTBench Pro Payment Modal (Ultra-Clean ChatGPT Minimalist Card) -->
+<div class="modal-bg" id="proModal" hidden>
+  <div class="modal pro-modal" role="dialog" aria-modal="true" aria-label="PPTBench Pro">
+    <div class="pro-head">
+      <div class="pro-head-l">
+        <span class="pro-plan-name" id="proTitle">PPTBench Pro</span>
+        <span class="pro-test-tag" id="proTestTag" hidden>¥0.10 测试</span>
+      </div>
+      <button class="pro-close" id="proClose" type="button" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="pro-price-hero">
+      <div class="pro-price-line">
+        <span class="pro-currency" id="proCurrency">¥</span>
+        <b id="proPriceNow">99</b>
+        <s class="pro-price-orig" id="proPriceOrig">¥199</s>
+        <span class="pro-price-unit" id="proPriceUnit">一次买断</span>
+      </div>
+      <p class="pro-sub" id="proSub" hidden></p>
+    </div>
+
+    <div class="pro-pay-stack" id="proPayStack">
+      <div class="pro-pay-tabs" id="proPaySeg" role="tablist" aria-label="支付方式">
+        <button class="pro-seg-btn is-on" id="proTabWechat" data-provider="wechat" type="button" role="tab" aria-selected="true">微信支付</button>
+        <button class="pro-seg-btn" id="proTabAlipay" data-provider="alipay" type="button" role="tab" aria-selected="false">支付宝</button>
+        <button class="pro-seg-btn" id="proTabGlobal" data-provider="global" type="button" role="tab" aria-selected="false">国际卡</button>
+      </div>
+      <button class="pro-cta-btn" id="proBuySubmit" type="button">微信支付 ¥99</button>
+    </div>
+
+    <div class="wx-qr-box" id="wxQrBox" hidden>
+      <img class="wx-qr-img" id="wxQrImg" alt="支付二维码" width="136" height="136">
+      <div class="wx-qr-meta">
+        <b id="wxQrTitle">微信扫一扫 · ¥99.00</b>
+        <span id="wxQrDesc">付款后自动开通并发送授权码</span>
+        <span class="wx-qr-ord" id="wxQrOrd"></span>
+        <button class="apply-btn" id="wxSimPayBtn" type="button" hidden style="margin-top:4px">模拟付款成功</button>
+      </div>
+    </div>
+
+    <div class="pro-unlocked-box" id="proUnlockedBox" hidden>
+      <div class="pro-un-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".12"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Pro 已永久激活</b>
+      </div>
+      <code id="proMaskedKey">—</code>
+      <div class="pro-un-acts">
+        <button class="pro-cta-btn is-sm" id="proCopyKeyBtn" type="button">复制 CLI 激活命令</button>
+        <button class="ghost-btn" id="proResetDevBtn" type="button" hidden>重置为免费版</button>
+      </div>
+    </div>
+
+    <ul class="pro-perks" id="proPerks">
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>24 套中英双语风格（406 页）</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MCP 接入 · 支持绑定 2 台设备</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>在线改字批注 · 无限导出 PPTX</span></li>
+    </ul>
+
+    <div class="pro-redeem-foot">
+      <button class="pro-redeem-toggle" id="proRedeemToggle" type="button">已有授权码？兑换</button>
+      <div class="pro-key-row" id="proKeyRow" hidden>
+        <input id="proKeyInput" type="text" placeholder="PPTBENCH-PRO-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+        <button id="proUnlockBtn" type="button">激活</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide Lightbox Modal -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="单页大图预览">
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+  <div class="lb-panel">
+    <div class="lb-head">
+      <div class="lb-title-wrap">
+        <span class="lb-num" id="lbNum">01 / 20</span>
+        <b id="lbTitle">—</b>
+      </div>
+      <div class="lb-acts">
+        <button class="ghost-btn" id="lbCopySlideBtn" type="button">复制此页代码</button>
+        <button class="ghost-btn" id="lbOpenLiveBtn" type="button">在线交互查看</button>
+        <button class="lb-close" id="lbCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一页">‹</button>
+      <img id="lbImg" alt="Slide preview">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一页">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Presentation Overlay -->
+<div class="fs-overlay" id="fsOverlay" hidden role="dialog" aria-modal="true" aria-label="全屏演示">
+  <iframe id="fsDeckFrame" title="全屏交互演示" allowfullscreen></iframe>
+  <div class="fs-hud" id="fsHud">
+    <span class="fs-hud-title" id="fsTitle">—</span>
+    <span class="fs-hud-sep" aria-hidden="true"></span>
+    <button class="fs-hud-btn" id="fsNativeBtn" type="button" title="切换浏览器真全屏">真全屏</button>
+    <a class="fs-hud-btn" id="fsNewTabBtn" target="_blank" rel="noopener" title="在新标签页打开">新窗口 ↗</a>
+    <button class="fs-hud-exit" id="fsExitBtn" type="button">✕ 退出全屏 <kbd>Esc</kbd></button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "id": "vector-typo",
+  "order": 26,
+  "name": "极简纯排版年报",
+  "en": "VECTOR Pure Type",
+  "subtitle": "早期样稿 · 48KB 零图版",
+  "category": "商业汇报",
+  "collection": "archive",
+  "pages": 20,
+  "aspect": "16:9",
+  "interactive": [
+    "48KB 极致轻量",
+    "零外部图片",
+    "可编辑文本"
+  ],
+  "swatch": [
+    "#1845f5",
+    "#101114",
+    "#f7f7f3",
+    "#e2e9ff"
+  ],
+  "summary": "整套 20 页 HTML 仅 48KB、零位图依赖！完全依靠瑞士排版比例、克莱因蓝几何色块与纯 SVG/CSS 图表撑起高级感。",
+  "typography": {
+    "display": "Display Compressed / PingFang SC",
+    "body": "Helvetica Neue / PingFang SC",
+    "mono": "Menlo"
+  },
+  "collageSlides": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    20
+  ],
+  "slideTitles": [
+    "封面 · 26 年度工作总结与展望",
+    "目录 · INDEX",
+    "全年营收概览",
+    "四项目标表",
+    "下半年柱状图",
+    "服务占比环形图",
+    "线索转化漏斗",
+    "02 重点工作",
+    "里程碑 03-12 月",
+    "需求时长 -40%",
+    "续约 84% 分析",
+    "六组交付清单",
+    "03 问题复盘",
+    "延期 6/12 原因",
+    "三项改进表",
+    "04 明年计划",
+    "2027 营收表",
+    "季度甘特图",
+    "36 万预算申请",
+    "尾页 · 谢谢大家"
+  ],
+  "deckPath": "vector-typo/deck.html",
+  "deckHash": "",
+  "htmlSizeKB": 47,
+  "pdfPath": null,
+  "sourcePath": null
+}

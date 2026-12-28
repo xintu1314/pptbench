@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · 网页演示样册</title><style>*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:#141516;color:#fafafa;font-family:"Helvetica Neue","PingFang SC","Microsoft Yahei",sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;background:none}button:hover,a:hover{opacity:.75}
+main{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.stage,section{width:1600px;height:900px;position:absolute;overflow:hidden;transform-origin:0 0}
+section{background:var(--paper);color:var(--ink);--line:color-mix(in srgb,currentColor 24%,transparent);font-size:27px;isolation:isolate}
+.ridge{--paper:#f7f6f0;--ink:#0b2841;--accent:#ac5024;--heading:Georgia,"Songti SC",STSong,serif}
+.echo{--paper:#030303;--ink:#f5f4f1;--accent:#ff7928;--heading:"Helvetica Neue","PingFang SC",sans-serif}
+.prism{--paper:linear-gradient(120deg,#fff,#e3edff);--ink:#081e56;--accent:#1651ed;--heading:"Helvetica Neue","PingFang SC",sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{position:absolute;left:94px;right:94px;z-index:3;font-size:19px;letter-spacing:2px;font-weight:600;white-space:pre}header{top:56px}footer{bottom:48px;font-size:17px;font-weight:500}header b{display:flex;align-items:center;gap:17px;letter-spacing:2px}header svg{width:52px;height:46px;fill:currentColor}.echo header svg,.prism header svg{color:var(--accent)}
+img{object-fit:cover;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+h1,h2,h3{font-family:var(--heading);line-height:1.18;letter-spacing:-.035em}h1{font-size:152px}h2{font-size:66px}h3{font-size:44px}p{line-height:1.65;font-weight:400;opacity:.82}
+.hero{position:absolute;left:94px;top:290px}.hero p{font-size:37px;letter-spacing:5px;font-weight:500;margin-top:24px;opacity:1}
+.ridge .hero{top:223px}.ridge h1{font-size:166px;letter-spacing:.01em}.ridge .hero p{font-size:30px}.ridge.cover footer,.ridge.end footer{color:#fff}
+.echo h1{font-weight:500;font-size:169px;letter-spacing:-.067em}.echo .hero p{font-weight:300;letter-spacing:9px}.cover header,.end header{right:auto;gap:70px}
+.prism h1{font-size:139px;background:linear-gradient(115deg,#082871,#0058ff 78%,#5e9afa);background-clip:text;color:transparent}
+.prism .hero:before,.ridge .hero:before{content:"";display:block;width:86px;height:7px;background:var(--accent);margin-bottom:32px}
+.inner{position:absolute;inset:180px 94px 115px}
+.small{font-size:19px;letter-spacing:3px;font-weight:600;color:var(--accent);margin-bottom:24px}
+.split img{left:57%;width:43%;object-position:51% center}.echo.split img{object-position:71% center}.split header,.split footer{right:768px}
+.split .inner{right:765px;display:flex;flex-direction:column;justify-content:center}
+.split h2{font-size:80px}.split p{margin-top:52px;font-size:30px;max-width:670px}
+.item{border-top:1px solid var(--line);padding:33px 0;display:flex;align-items:center;gap:65px;font-size:45px;font-weight:500}
+.item span{font:italic 37px Georgia;color:var(--accent)}.item i{margin-left:auto;font:34px sans-serif}.agenda h2{margin-bottom:55px}
+.echo .item span{font:32px monospace}
+.prism.split img{clip-path:polygon(15% 0,100% 0,100% 100%,0 100%,0 14%)}
+.metrics .row,.plan .row{margin-top:112px;align-items:stretch;gap:42px}
+article{flex:1;min-width:0;border-top:2px solid var(--line);padding:32px 12px 0 0}
+.num{display:flex;align-items:baseline;gap:15px;line-height:1.25;color:var(--accent);font-size:41px;margin-bottom:32px}
+.num b{font:500 148px/1.1 "Helvetica Neue",sans-serif;letter-spacing:-.07em}
+.ridge .num b{font:normal 142px/1.1 Georgia}
+article p{margin-top:18px}.metrics article h3{font-size:33px}
+.prism article{background:linear-gradient(145deg,#ffffffd9,#fcfdff45);border:2px solid #fff;box-shadow:0 20px 52px #1d58cb14;border-radius:26px;padding:36px}
+.echo .metrics,.echo.metrics,.echo.plan{background:radial-gradient(ellipse at 50% 120%,#49210e,transparent 55%),#050505}
+.chart .inner>p{font-size:24px;margin-top:24px}
+.graph{width:100%;height:400px;margin-top:32px;overflow:visible;font-size:24px;fill:currentColor}
+.graph line{stroke:var(--line)}.graph .point{font-weight:600;fill:var(--accent);font-size:33px}
+.graph rect{transform-origin:bottom;transform-box:fill-box;animation:grow .8s both}
+.graph path{stroke-dasharray:1;animation:draw 1.3s both}
+.compare .row{align-items:stretch;gap:70px;margin-top:95px}.compare article{padding:44px 40px 55px 0}.compare article:last-child{border-color:var(--accent)}.compare article:first-child{opacity:.74}.compare h3{margin:52px 0 30px;font-size:50px}.compare p{font-size:29px}.prism.compare article{padding:48px}
+.plan h3{margin:52px 0 26px;font-size:48px}.plan article{position:relative}.plan article:before{content:"";background:var(--accent);position:absolute;width:17px;height:17px;border-radius:50%;top:-9px;left:0}.prism.plan article:before{left:42px}
+.ridge.end h1,.prism.end h1{font-size:111px}
+.wave{position:absolute;bottom:181px;left:99px;height:100px;display:flex;align-items:center;gap:5px}.wave i{width:3px;background:#ff7928;animation:pulse 1.8s ease-in-out infinite alternate}
+.ridge.cover:after,.ridge.end:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5f7fa75,transparent 63%);z-index:-1;mask-image:linear-gradient(black 55%,transparent 85%)}
+.split img{animation:in .9s both}.hero>*,.inner>*,.item,article{animation:in .75s cubic-bezier(.2,.7,.2,1) both}.hero p,.inner>:nth-child(2),article:nth-child(2){animation-delay:.12s}.inner>:nth-child(3),article:nth-child(3){animation-delay:.22s}.inner>:nth-child(4){animation-delay:.32s}.inner>:nth-child(5){animation-delay:.42s}
+@keyframes in{from{opacity:0;transform:translateY(29px)}}@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@keyframes pulse{to{transform:scaleY(.23)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes draw{from{stroke-dashoffset:1}}
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1d1d20ed;display:flex;gap:5px;padding:6px;border-radius:12px;align-items:center;font-size:14px;white-space:nowrap;color:white;transition:opacity .3s;box-shadow:0 8px 28px #0002}nav button,nav a{padding:8px 10px;border-radius:6px}nav button:hover,nav a:hover{background:#ffffff26}nav button:disabled{opacity:.35;cursor:default}nav.hide:not(:hover):not(:focus-within){opacity:0}nav span{font-variant-numeric:tabular-nums;padding:0 4px}
+#gallery{max-width:1680px;margin:auto;padding:6vh 5vw}#gallery h2{font:500 clamp(32px,4vw,66px)/1.3 "PingFang SC",sans-serif;margin:6vh 0 4vh}#gallery>.row{padding-bottom:24px;border-bottom:1px solid #ffffff40;font-size:14px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw 1.8vw}.tile{display:block;min-width:0}.thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:#222}.thumb *{animation:none!important}.tile .row{margin-top:15px;font-size:18px}.tile small{color:#b9b9ba;font-size:14px}.tile:hover{opacity:1;transform:translateY(-4px);transition:.25s}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:30px}nav{font-size:12px;gap:0}nav button,nav a{padding:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.chart .inner{top:150px}.graph{height:380px}
+.prism.agenda img{object-position:95% center}.ridge.agenda img{object-position:79% center}.echo.agenda img{object-position:94% center}
+.prism.metrics .row{margin-top:86px}
+.ridge.metrics,.ridge.plan{background:linear-gradient(#f7f6f0 38%,#f7f6f0ed 70%,#f7f6f077),url('') center bottom/cover}
+.ridge.metrics footer,.ridge.plan footer{font-weight:700}
+.echo.compare .row{margin-top:130px}
+.echo.compare article{position:relative;border-top:0}
+.echo.compare article:before{content:"";position:absolute;top:-20px;left:0;width:100%;height:46px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 9px);clip-path:polygon(0 47%,10% 43%,13% 14%,17% 41%,21% 0,28% 42%,34% 22%,38% 41%,46% 12%,55% 46%,60% 22%,64% 44%,70% 0,80% 47%,90% 25%,100% 48%,100% 52%,90% 75%,80% 53%,70% 100%,64% 56%,60% 78%,55% 54%,46% 88%,38% 59%,34% 78%,28% 58%,21% 100%,17% 59%,13% 86%,10% 57%,0 53%);animation:reveal .8s both}
+.echo.compare article:first-child:before{background:repeating-linear-gradient(90deg,#ccc 0 3px,transparent 3px 9px)}
+.prism.plan article{position:relative}.prism.plan article:before{display:none}.prism.plan article:nth-child(2){transform:translateY(-30px)}.prism.plan article:nth-child(3){transform:translateY(-60px);background:#124ae4;color:white}.prism.plan article:nth-child(3) .small{color:white}
+.ridge.end{color:white;background:#0b2841}.ridge.end img{opacity:.74}.ridge.end:after{background:linear-gradient(90deg,#041024af,transparent)}.ridge.end .hero:before{background:#ffad63}
+.ridge.end .hero{top:310px}
+.prism.end h1{font-size:103px}
+.echo.compare .row{margin-top:104px}
+.echo.compare article:before{animation:in .85s both}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+.thumb *::before{animation:none!important}
+</style><body><div id="app"></div><script>const files=["","/template-assets/_shared/photo-2.webp","/template-assets/_shared/photo-3.webp","","/template-assets/_shared/photo-5.webp","/template-assets/_shared/photo-6.webp"];
+const decks=[
+{id:'_pro_placeholder',name:'Pro',type:'',brand:'',tag:'',title:'',sub:'',note:'',agenda:[],metrics:[''],chart:['','',[],[],''],feature:['','',''],compare:['',['','',''],['','','']],plan:['',['','',''],['','',''],['','','']],end:['','']},
+{
+id:'echo',name:'黑曜',type:'智能硬件发布',brand:'ECHO   /   AUDIO',tag:'PRODUCT LAUNCH     01',title:'Echo One',sub:'随身 AI 录音笔',note:'钛黑色     /     首发系列',
+agenda:['连续录音','机身设计','对话回看'],
+metrics:['一整天的采访，装进口袋。',['26','g','整机重量','含内置电池'],['32','h','连续录音','标准模式'],['64','GB','本地存储','支持离线录音']],
+chart:['录音一整天，还剩四分之一电量','标准模式剩余电量  /  %',['开始','8 小时','16 小时','24 小时','32 小时'],[100,76,51,25,0],'以标准音质连续录音，关闭无线同步。'],
+feature:['按一下，','记住这一刻。','长按开始录音。听到关键的一句话，轻按圆键留下标记。橙色光环闪烁一次，你可以继续看着对方。'],
+compare:['回到那句原话，只需一次点击。',['录音中   /   14:32','轻按，留下标记','“我们决定把第一批样机交给一线的采访记者。”'],['回听时   /   18:10','点开，听见原声','在逐字稿中点击橙色标记，播放器会从那句话前 5 秒开始回放。']],
+plan:['从一次采访到一份初稿',['01','录下对话','按住圆键两秒，即使手机不在身边，也能开始录音。'],['02','同步逐字稿','连接手机后，按发言人整理对话，保留每一句的时间。'],['03','导出摘录','勾选标记的段落，连同原声时间码一起导出。']],
+end:['Echo One','专心听，放心记。']
+},
+{
+id:'prism',name:'棱镜',type:'企业数据方案',brand:'PRISM   /   棱镜数据',tag:'DATA PLATFORM     2026',title:'让数据同频',sub:'零售企业数据平台建设方案',note:'解决方案团队     /     2026.12',
+agenda:['试点成效','指标治理','推广路径'],
+metrics:['每天开店前，店长就能看到昨日经营数据',['48','家','首批试点门店','覆盖华东三个城市'],['15','分钟','日报生成耗时','原先需要 120 分钟'],['98','%','日报准时率','早上 8 点前送达']],
+chart:['四周内，日报生成时间缩短了 87.5%','生成一份日报的平均耗时  /  分钟',['试点前','第一周','第二周','第三周','第四周'],[120,92,60,32,15],'第三周起，系统自动核对订单与退款记录。'],
+feature:['同一笔退款，','只扣减一次。','过去，门店和财务分别登记退款，合并报表时容易重复扣减。现在平台按退款单号去重，保留原始流水供核查。'],
+compare:['门店与财务如何核对同一笔订单',['过去','两份表，逐行核对','店长导出门店流水，财务汇总支付记录。双方通过聊天截图查找差额。'],['现在','一张表，只看差异','系统按订单号匹配两端流水，只把金额不一致的记录交给负责人核查。']],
+plan:['分三批接入剩余门店',['第 1–2 周','统一口径','财务确认净销售额和退款归属日期，发布指标说明。'],['第 3–4 周','并行核验','新增 30 家门店，同时运行新旧日报，逐笔核对差额。'],['第 5–6 周','全面切换','连续七天无差异后，停用手工汇总表，保留历史查询。']],
+end:['从一张日报开始','棱镜数据     /     零售门店试点方案']
+}]
+
+const app=document.querySelector('#app'),pad=n=>String(n).padStart(2,'0')
+const labels=['封面','目录','关键指标','趋势分析','设计细节','前后对比','行动计划','尾页']
+const logos=['M0 40L22 5L29 16L14 40ZM21 40L38 12L55 40H43L38 31L33 40Z','M0 17H6V30H0ZM11 9H17V38H11ZM22 1H28V46H22ZM33 9H39V38H33ZM44 17H50V30H44Z','M1 14L26 1L51 14L26 27ZM1 24L7 21L26 31L45 21L51 24L26 37ZM1 34L7 31L26 41L45 31L51 34L26 47Z']
+function graph([title,units,names,values,caption],k){
+let max=Math.max(1,...values),pts=values.map((v,i)=>[80+i*1240/(values.length-1),322-265*v/max])
+return `<h2>${title}</h2><p>${units}</p><svg class="graph" viewBox="0 0 1400 400">${[58,124,190,256,322].map(y=>`<line x1="0" x2="1400" y1="${y}" y2="${y}"/>`).join('')}
+${k===2?'':`<path d="M${pts.join(' L')}" stroke="var(--accent)" stroke-width="5" fill="none" pathLength="1"/>`}
+${pts.map(([x,y],i)=>`<g text-anchor="middle">${k===2?`<rect x="${x-75}" width="150" y="${y}" height="${322-y}" fill="var(--accent)" opacity="${1-i*.12}" rx="6"/>`:`<circle cx="${x}" cy="${y}" r="10" fill="var(--accent)"/>`}<text x="${x}" y="${y-23}" class="point">${values[i]}</text><text x="${x}" y="378">${names[i]}</text></g>`).join('')}</svg><p>${caption}</p>`
+}
+function slide(k,i){
+const d=decks[k],pic=n=>`<img src="${files[n]}" alt="">`,hero=i===0||i===7
+let body='',cls=['cover','agenda split','metrics','chart','feature split','compare','plan','end'][i]
+const eyebrow=t=>`<div class="small">${t}</div>`
+if(hero)body=`${pic(i===7&&k===0?3:k)}<div class="hero"><h1>${i?d.end[0]:d.title}</h1><p>${i?d.end[1]:d.sub}</p></div>`+(k===1?`<div class="wave">${Array.from({length:83},(_,j)=>`<i style="height:${6+Math.pow(Math.sin(j*.14),4)*(35+Math.sin(j*8)*32)}px;animation-delay:-${j*.071}s"></i>`).join('')}</div>`:'')
+if(i===1)body=eyebrow('CONTENTS')+'<h2>目录</h2>'+d.agenda.map((a,j)=>`<a class="item" href="#${d.id}/${[[3,5,7],[3,5,6],[3,5,7]][k][j]}"><span>${pad(j+1)}</span>${a}<i>↗</i></a>`).join('')
+if(i===2)body=eyebrow('KEY FIGURES')+`<h2>${d.metrics[0]}</h2><div class="row">${d.metrics.slice(1).map(([v,u,l,s])=>`<article><div class="num"><b>${v}</b>${u}</div><h3>${l}</h3><p>${s}</p></article>`).join('')}</div>`
+if(i===3)body=graph(d.chart,k)
+if(i===4)body=eyebrow(['FIELD NOTES','ONE TOUCH','DATA QUALITY'][k])+`<h2>${d.feature[0]}<br>${d.feature[1]}</h2><p>${d.feature[2]}</p>`
+if(i===5||i===6){const arr=i===5?d.compare:d.plan;body=eyebrow(i===5?'COMPARISON':'NEXT STEPS')+`<h2>${arr[0]}</h2><div class="row">${arr.slice(1).map(([a,b,c])=>`<article>${eyebrow(a)}<h3>${b}</h3><p>${c}</p></article>`).join('')}</div>`}
+return `<section class="${d.id} ${cls}"><header><b><svg viewBox="0 0 56 48"><path d="${logos[k]}"/></svg>${d.brand}</b>${hero?d.tag:labels[i]}</header>${hero?body:((i===1||i===4)?pic(i===4?k+3:k):'')+'<div class="inner">'+body+'</div>'}<footer><span>${hero?d.note:d.tag}</span><span>${pad(i+1)}   /   08</span></footer></section>`
+}
+let k,i,timer,start,play
+function resize(){
+document.querySelectorAll('.stage').forEach(el=>{const w=el.parentNode.clientWidth,h=el.parentNode.clientHeight,s=Math.min(w/1600,h/900);el.style.transform=`translate(${(w-1600*s)/2}px,${(h-900*s)/2}px) scale(${s})`})
+}
+function show(){
+clearTimeout(timer)
+let [id,n]=location.hash.slice(1).split('/')
+k=decks.findIndex(d=>d.id===id);i=Number(n)-1
+if(k<0||!Number.isInteger(i)||i<0||i>7){
+i=-1;clearInterval(play);play=null
+const tile=(a,b)=>`<div class="tile"><div class="thumb"><div class="stage" inert>${slide(a,b)}</div><a style="position:absolute;inset:0" href="#${decks[a].id}/${b+1}" aria-label="播放${decks[a].name}第${b+1}页"></a></div><div class="row"><a href="#${decks[a].id}/${b+1}">${k<0?decks[a].name+' · '+decks[a].type:pad(b+1)+'  '+labels[b]} ↗</a>${k<0?`<a href="#${decks[a].id}"><small>全部 8 页</small></a>`:''}</div></div>`
+app.innerHTML=`<div id="gallery"><div class="row"><a href="#">FOLIO　/　演示样册</a><span>${k<0?'VOL. 01':'<a href="#">返回选集 ↖</a>'}</span></div><h2>${k<0?'网页演示模板':decks[k].name+' · '+decks[k].type}</h2><div class="grid">${k<0?decks.map((_,j)=>j===0?'':tile(j,0)).join(''):labels.map((_,j)=>tile(k,j)).join('')}</div><p style="font-size:14px;margin-top:42px">点击画面开始播放　 /　 方向键翻页　 /　 F 全屏　 /　 Esc 返回<br>品牌与数据均为演示示例</p></div>`
+}else{
+if(i===7){clearInterval(play);play=null}
+app.innerHTML=`<main><div class="stage">${slide(k,i)}</div></main><nav><a href="#">选集</a><a href="#${id}">总览</a><button aria-label="上一页" onclick="go(-1)" ${i?'':'disabled'}>←</button><span>${pad(i+1)} / 08</span><button aria-label="下一页" onclick="go(1)" ${i===7?'disabled':''}>→</button><button onclick="autoPlay()">${play?'暂停':'自动'}</button><button onclick="full()">全屏</button></nav>`
+const m=document.querySelector('main')
+m.onclick=e=>{if(!e.target.closest('a')&&Math.abs(e.clientX-start)<30)go(e.clientX<innerWidth*.3?-1:1)}
+m.onpointerdown=e=>start=e.clientX
+m.onpointerup=e=>{if(Math.abs(e.clientX-start)>50)go(e.clientX<start?1:-1)}
+wake()
+}
+resize();scrollTo(0,0)
+}
+function go(delta){if(i>=0&&i+delta>=0&&i+delta<8)location.hash=decks[k].id+'/'+(i+delta+1)}
+function autoPlay(){if(play){clearInterval(play);play=null}else{if(i===7){go(-7);return setTimeout(autoPlay,120)}play=setInterval(()=>go(1),6500)}show()}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+function wake(){let el=document.querySelector('nav');if(el){clearTimeout(timer);el.classList.remove('hide');timer=setTimeout(()=>el.classList.add('hide'),2200)}}
+onmousemove=wake;onresize=resize;onhashchange=show
+onkeydown=e=>{if(e.key==='Escape'){location.hash=i>=0?decks[k].id:'';return}if(i<0||e.target.closest('button,a'))return
+if(['ArrowRight','ArrowDown',' '].includes(e.key))go(1)
+if(['ArrowLeft','ArrowUp'].includes(e.key))go(-1)
+if(e.key==='Home')go(-i)
+if(e.key==='End')go(7-i)
+if(e.key.toLowerCase()==='f')full()}
+show()
+</script></body></html>
